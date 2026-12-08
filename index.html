@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="YakupStore resmi sayfası. Car Parking Coin, Para, Araba ve Hesap kategorileriyle dijital mağaza." />
+  <meta name="description" content="YakupStore Car Parking mağaza. Oyun içi ID, aktif sohbet, sipariş talebi, titreşim ve ses efektli sürüm." />
   <title>YakupStore • Car Parking</title>
   <style>
     :root {
@@ -135,6 +135,26 @@
     }
 
     .hidden { display: none !important; }
+
+    .toast-banner {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      max-width: 390px;
+      width: calc(100% - 28px);
+      background: #064e3b;
+      color: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
 
     .app-shell {
       position: relative;
@@ -301,7 +321,8 @@
       margin-bottom: 5px;
     }
 
-    .field-input {
+    .field-input,
+    .field-select {
       width: 100%;
       border: 1.5px solid var(--border);
       background: #f8fffc;
@@ -313,7 +334,8 @@
       outline: none;
     }
 
-    .field-input:focus {
+    .field-input:focus,
+    .field-select:focus {
       border-color: var(--emerald);
       background: #ffffff;
     }
@@ -490,6 +512,21 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
     }
 
+    .id-chip-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+
     .empty-store-box {
       margin-top: 12px;
       background: rgba(255, 255, 255, 0.97);
@@ -552,7 +589,121 @@
     .cat-name { margin-top: 12px; font-size: 16px; font-weight: 900; color: var(--emerald-deep); }
     .cat-note { margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--emerald-dark); }
 
-    .empty-center { height: 100%; display: flex; align-items: center; justify-content: center; }
+    .order-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .order-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-item {
+      background: var(--mint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--emerald-deep);
+    }
+
+    .chat-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .chat-header-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble {
+      max-width: 84%;
+      padding: 9px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .msg-them {
+      align-self: flex-start;
+      background: var(--mint);
+      border: 1px solid var(--border);
+      color: var(--emerald-deep);
+    }
+
+    .msg-me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+    }
+
+    .msg-meta {
+      font-size: 10px;
+      opacity: 0.78;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--emerald-deep);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .chat-send-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 0 16px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
 
     .photo-panel {
       display: flex;
@@ -702,6 +853,8 @@
     <div class="flame-glow-base"></div>
   </div>
 
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
   <!-- YakupStore İsim Güvenlik Kilidi -->
   <div id="securityLockScreen" class="modal-backdrop hidden">
     <div class="modal-card lock-card">
@@ -776,6 +929,10 @@
             <input id="regUsername" type="text" placeholder="Örn: oyuncu_01" class="field-input" />
           </div>
           <div class="field">
+            <label for="regGameId" class="field-label">Car Parking Oyun İçi ID (İsteğe Bağlı)</label>
+            <input id="regGameId" type="text" placeholder="Örn: AB123456" class="field-input" />
+          </div>
+          <div class="field">
             <label for="regPassword" class="field-label">Şifre Oluşturun</label>
             <div class="pass-box">
               <input id="regPassword" type="password" placeholder="En az 4 karakter" class="field-input" style="padding-right:62px;" />
@@ -818,15 +975,19 @@
             <span class="welcome-pill">Car Parking Vitrin</span>
             <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;color:#064e3b;">Hoşgeldiniz, <span id="welcomeUser">Oyuncu</span></h2>
             <p style="margin:0;font-size:12px;color:#065f46;line-height:1.45;">
-              Sadece <strong>Car Parking</strong> kategorilerini seç veya hazır ilan açılışı için bilgi al.
+              Sadece <strong>Car Parking</strong> kategorilerini seç veya sipariş talebi oluştur.
             </p>
+            <div class="id-chip-row">
+              <span>Oyun İçi ID: <strong id="storeGameIdLabel">Belirlenmedi</strong></span>
+              <button type="button" id="editGameIdJumpBtn" class="btn-sm-green" style="padding:5px 10px;font-size:11px;">ID Düzenle</button>
+            </div>
           </div>
 
           <div id="emptyStoreBox" class="empty-store-box">
             <div class="empty-store-icon">CPM</div>
             <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:#064e3b;">Henüz Car Parking ilanı yok</h3>
             <p style="margin:0 0 12px;font-size:12px;color:#065f46;line-height:1.45;">
-              İlanlar şu an açılış aşamasında. Aşağıdaki Car Parking kategorilerinden dilediğini seçebilirsin.
+              İlanlar şu an açılış aşamasında. Aşağıdaki kategorilerden seçebilir veya doğrudan sipariş talebi gönderebilirsin.
             </p>
             <button type="button" id="storeInfoBtn" class="btn-sm-green">İlan Açılışı Hakkında Bilgi</button>
           </div>
@@ -853,17 +1014,61 @@
               <div class="cat-note">Hazır Car Parking Hesap</div>
             </button>
           </div>
+
+          <!-- SİPARİŞ TALEBİ FORMU -->
+          <div class="order-box">
+            <span class="welcome-pill">Sipariş Talebi</span>
+            <h3 style="margin:8px 0 4px;font-size:17px;font-weight:900;color:#064e3b;">@yakupsefa31tt TikTok'a Talep Gönder</h3>
+            <p style="margin:0 0 10px;font-size:12px;color:#065f46;line-height:1.45;">
+              Talep oluşturulduğunda sohbete kayıt düşer ve <strong>yakupsefa31tt</strong> TikTok hesabına yönlendirilirsin.
+            </p>
+
+            <form id="orderForm" novalidate>
+              <div class="field" style="margin-top:8px;">
+                <label for="orderCategory" class="field-label">Kategori</label>
+                <select id="orderCategory" class="field-select">
+                  <option value="Coin">Coin</option>
+                  <option value="Para">Para</option>
+                  <option value="Araba">Araba</option>
+                  <option value="Hesap">Hesap</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label for="orderGameIdInput" class="field-label">Car Parking Oyun İçi ID</label>
+                <input id="orderGameIdInput" type="text" placeholder="Örn: CPM-884210" class="field-input" />
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label for="orderDetailInput" class="field-label">İstenen Paket / Araç / Hesap Detayı</label>
+                <input id="orderDetailInput" type="text" placeholder="Örn: W16 araç veya 50M para" class="field-input" />
+              </div>
+
+              <div id="orderError" class="error-msg hidden"></div>
+
+              <button type="submit" id="submitOrderBtn" class="btn-primary">Sipariş Talebi Oluştur &amp; TikTok'a Git →</button>
+            </form>
+
+            <div id="orderHistoryList" class="order-list"></div>
+          </div>
         </section>
 
-        <!-- SOHBET SEKMESİ -->
-        <section id="tabChat" class="empty-center hidden">
-          <div class="surface-card" style="text-align:center;width:100%;">
-            <span class="welcome-pill">Mesajlaşma</span>
-            <h3 style="margin:10px 0 6px;font-size:19px;font-weight:900;color:#064e3b;">Sohbet Kutusu Boş</h3>
-            <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
-              Car Parking ilanları aktif olduğunda satıcılarla doğrudan buradan görüşebileceksin.
-            </p>
+        <!-- AKTİF SOHBET SİMÜLASYONU SEKMESİ -->
+        <section id="tabChat" class="chat-layout hidden">
+          <div class="chat-header-card">
+            <div>
+              <div style="font-size:14px;font-weight:900;color:#064e3b;">YakupStore Destek &amp; Sipariş Hattı</div>
+              <div style="font-size:11px;font-weight:700;color:#047857;">@yakupsefa31tt • Aktif Simülasyon</div>
+            </div>
+            <button type="button" id="openTiktokDirectBtn" class="btn-sm-green" style="padding:6px 10px;font-size:11px;">TikTok</button>
           </div>
+
+          <div id="chatStream" class="chat-stream"></div>
+
+          <form id="chatForm" class="chat-input-bar" novalidate>
+            <input id="chatInput" type="text" placeholder="Mesaj yaz (ör: W16 fiyat nedir?)" class="chat-input" />
+            <button type="submit" class="chat-send-btn">Gönder</button>
+          </form>
         </section>
 
         <!-- PROFİL SEKMESİ -->
@@ -893,6 +1098,11 @@
               <input id="profileUsernameInput" type="text" class="field-input" placeholder="kullanici_adi" />
             </div>
 
+            <div class="field">
+              <label for="profileGameIdInput" class="field-label">Car Parking Oyun İçi ID</label>
+              <input id="profileGameIdInput" type="text" class="field-input" placeholder="Örn: TR994821" />
+            </div>
+
             <div id="profileError" class="error-msg hidden"></div>
 
             <button type="button" id="saveProfileBtn" class="btn-primary">Değişiklikleri Kaydet</button>
@@ -914,6 +1124,9 @@
     const SESSION_KEY = "yakupstore_session_v1";
     const LOCK_KEY = "yakupstore_name_lock_v1";
     const TIME_MODE_KEY = "yakupstore_time_mode_v1";
+    const ORDERS_KEY = "yakupstore_orders_v1";
+    const CHAT_KEY = "yakupstore_chat_v1";
+    const TIKTOK_URL = "https://www.tiktok.com/@yakupsefa31tt";
     const memStore = {};
 
     function safeGet(key) {
@@ -947,10 +1160,77 @@
       }
     }
 
+    function ysVibrate(pattern) {
+      try {
+        if (navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern || [30]);
+        }
+      } catch (_) {}
+    }
+
+    function ysPlaySound(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === "order") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.09);
+        } else if (type === "chat") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, now);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+        }
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      } catch (_) {}
+    }
+
+    let toastTimer = null;
+    function ysNotify(text, kind) {
+      ysVibrate(kind === "order" ? [45, 30, 55] : [25]);
+      ysPlaySound(kind || "tap");
+      const banner = document.getElementById("toastBanner");
+      if (!banner) return;
+      banner.textContent = text;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2400);
+    }
+
     let accounts = safeParseJSON(safeGet(ACCOUNTS_KEY), []);
     if (!Array.isArray(accounts)) accounts = [];
     let currentUser = safeParseJSON(safeGet(SESSION_KEY), null);
     let timeMode = safeGet(TIME_MODE_KEY) === "morning" ? "morning" : "evening";
+    let orders = safeParseJSON(safeGet(ORDERS_KEY), []);
+    if (!Array.isArray(orders)) orders = [];
+
+    const defaultMessages = [
+      {
+        sender: "them",
+        author: "YakupStore (@yakupsefa31tt)",
+        text: "Selam! Car Parking sipariş ve ilan hattına hoş geldin. Oyun içi ID'ni ve istediğin kategoriyi yazabilirsin.",
+        time: "Şimdi"
+      }
+    ];
+    let chatMessages = safeParseJSON(safeGet(CHAT_KEY), defaultMessages);
+    if (!Array.isArray(chatMessages) || !chatMessages.length) {
+      chatMessages = defaultMessages.slice();
+    }
 
     function ysApplyTimeMode() {
       const isMorning = timeMode === "morning";
@@ -969,6 +1249,7 @@
     function ysToggleTimeMode() {
       timeMode = timeMode === "evening" ? "morning" : "evening";
       ysApplyTimeMode();
+      ysNotify(timeMode === "morning" ? "Sabah modu açıldı" : "Akşam modu açıldı", "tap");
     }
 
     function ysCreateFlames() {
@@ -1013,6 +1294,7 @@
 
     function ysTriggerLock() {
       safeSet(LOCK_KEY, "1");
+      ysNotify("Güvenlik kilidi tetiklendi", "tap");
       document.getElementById("securityLockScreen").classList.remove("hidden");
     }
 
@@ -1031,6 +1313,7 @@
       document.getElementById("registerForm").classList.toggle("hidden", isLogin);
       document.getElementById("loginError").classList.add("hidden");
       document.getElementById("registerError").classList.add("hidden");
+      ysNotify(isLogin ? "Giriş ekranı" : "Kayıt ekranı", "tap");
     }
 
     function ysTogglePass(inputId, btn) {
@@ -1075,6 +1358,7 @@
       }
 
       errBox.classList.add("hidden");
+      ysNotify("Giriş başarılı", "order");
       ysSaveSession({ ...found, isGuest: false });
     }
 
@@ -1083,6 +1367,7 @@
       const errBox = document.getElementById("registerError");
       const name = document.getElementById("regName").value.trim();
       const username = document.getElementById("regUsername").value.trim();
+      const gameId = document.getElementById("regGameId").value.trim();
       const password = document.getElementById("regPassword").value;
 
       if (!name || !username || password.length < 4) {
@@ -1106,6 +1391,7 @@
       const newUser = {
         name,
         username,
+        gameId,
         password,
         avatar: "",
         isGuest: false
@@ -1115,19 +1401,23 @@
       safeSet(ACCOUNTS_KEY, JSON.stringify(accounts));
       errBox.classList.add("hidden");
       ysRenderSavedAccounts();
+      ysNotify("Hesap oluşturuldu", "order");
       ysSaveSession(newUser);
     }
 
     function ysGuestLogin() {
+      ysNotify("Misafir girişi yapıldı", "tap");
       ysSaveSession({
         name: "Misafir",
         username: "misafir",
+        gameId: "",
         avatar: "",
         isGuest: true
       });
     }
 
     function ysLogout() {
+      ysNotify("Çıkış yapıldı", "tap");
       currentUser = null;
       safeRemove(SESSION_KEY);
       document.getElementById("appScreen").classList.add("hidden");
@@ -1166,9 +1456,14 @@
       document.getElementById("navStoreBtn").classList.toggle("active", tab === "store");
       document.getElementById("navChatBtn").classList.toggle("active", tab === "chat");
       document.getElementById("navProfileBtn").classList.toggle("active", tab === "profile");
+
+      if (tab === "chat") {
+        ysRenderChat();
+      }
     }
 
     function ysOpenModal(badge, symbol) {
+      ysNotify(badge + " kategorisi seçildi", "tap");
       document.getElementById("modalBadge").textContent = badge;
       document.getElementById("modalSymbol").textContent = symbol;
       document.getElementById("comingSoonModal").classList.remove("hidden");
@@ -1176,6 +1471,137 @@
 
     function ysCloseModal() {
       document.getElementById("comingSoonModal").classList.add("hidden");
+    }
+
+    function ysOpenTiktokWithSummary(summaryText) {
+      if (summaryText && navigator && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(summaryText).catch(() => {});
+      }
+      const win = window.open(TIKTOK_URL, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = TIKTOK_URL;
+      }
+    }
+
+    function ysRenderOrders() {
+      const list = document.getElementById("orderHistoryList");
+      if (!list) return;
+      if (!orders.length) {
+        list.innerHTML = "";
+        return;
+      }
+      list.innerHTML = "";
+      orders.slice(0, 5).forEach((ord) => {
+        const div = document.createElement("div");
+        div.className = "order-item";
+        div.textContent = `${ord.category} • ID: ${ord.gameId} • ${ord.detail}`;
+        list.appendChild(div);
+      });
+    }
+
+    function ysHandleOrderSubmit(e) {
+      if (e) e.preventDefault();
+      const errBox = document.getElementById("orderError");
+      const category = document.getElementById("orderCategory").value;
+      const gameId = document.getElementById("orderGameIdInput").value.trim() || (currentUser && currentUser.gameId) || "";
+      const detail = document.getElementById("orderDetailInput").value.trim();
+
+      if (!gameId || !detail) {
+        errBox.textContent = "Lütfen Car Parking oyun içi ID ve sipariş detayını girin.";
+        errBox.classList.remove("hidden");
+        ysNotify("ID veya detay eksik", "tap");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+
+      const newOrder = {
+        id: Date.now(),
+        category,
+        gameId,
+        detail,
+        user: currentUser ? currentUser.name : "Misafir"
+      };
+      orders.unshift(newOrder);
+      safeSet(ORDERS_KEY, JSON.stringify(orders));
+
+      if (currentUser && !currentUser.gameId) {
+        currentUser.gameId = gameId;
+        safeSet(SESSION_KEY, JSON.stringify(currentUser));
+        ysSyncGameIdUI();
+      }
+
+      const summaryText = `YakupStore Sipariş Talebi -> Kategori: ${category} | Oyun İçi ID: ${gameId} | Detay: ${detail}`;
+      chatMessages.push({
+        sender: "me",
+        author: currentUser ? currentUser.name : "Sen",
+        text: summaryText,
+        time: "Şimdi"
+      });
+      chatMessages.push({
+        sender: "them",
+        author: "YakupStore (@yakupsefa31tt)",
+        text: `Sipariş talebin alındı (${category} - ID: ${gameId}). TikTok @yakupsefa31tt profiline yönlendiriliyorsun; detay mesajını oradan da iletebilirsin.`,
+        time: "Şimdi"
+      });
+      safeSet(CHAT_KEY, JSON.stringify(chatMessages));
+
+      ysRenderOrders();
+      ysRenderChat();
+      document.getElementById("orderDetailInput").value = "";
+      ysNotify("Sipariş talebi oluşturuldu • TikTok açılıyor", "order");
+      ysOpenTiktokWithSummary(summaryText);
+    }
+
+    function ysRenderChat() {
+      const stream = document.getElementById("chatStream");
+      if (!stream) return;
+      stream.innerHTML = "";
+      chatMessages.forEach((m) => {
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble " + (m.sender === "me" ? "msg-me" : "msg-them");
+        bubble.innerHTML = `<div>${m.text}</div><div class="msg-meta">${m.author} • ${m.time}</div>`;
+        stream.appendChild(bubble);
+      });
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function ysHandleChatSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatMessages.push({
+        sender: "me",
+        author: currentUser ? currentUser.name : "Sen",
+        text,
+        time: "Şimdi"
+      });
+      input.value = "";
+      ysRenderChat();
+      ysNotify("Mesaj gönderildi", "chat");
+
+      const lower = text.toLowerCase();
+      let reply = "Mesajın kaydedildi! Net fiyat ve teslim bilgisi için @yakupsefa31tt TikTok hesabından da yazabilirsin.";
+      if (lower.includes("id")) {
+        const activeId = (currentUser && currentUser.gameId) || "henüz girilmemiş";
+        reply = `Kayıtlı Car Parking ID bilgin: ${activeId}. İstersen Profil sekmesinden güncelleyebilirsin.`;
+      } else if (lower.includes("coin") || lower.includes("para") || lower.includes("araba") || lower.includes("hesap")) {
+        reply = "Car Parking kategorileri için Mağaza sekmesindeki Sipariş Talebi formunu doldurup doğrudan @yakupsefa31tt TikTok hesabına geçebilirsin.";
+      }
+
+      setTimeout(() => {
+        chatMessages.push({
+          sender: "them",
+          author: "YakupStore (@yakupsefa31tt)",
+          text: reply,
+          time: "Az önce"
+        });
+        safeSet(CHAT_KEY, JSON.stringify(chatMessages));
+        ysRenderChat();
+        ysNotify("Yeni mesaj yanıtı", "chat");
+      }, 450);
     }
 
     function ysUpdateAvatarElements(user) {
@@ -1199,6 +1625,7 @@
       reader.onload = () => {
         currentUser.avatar = reader.result;
         ysUpdateAvatarElements(currentUser);
+        ysNotify("Profil fotoğrafı yüklendi", "tap");
       };
       reader.readAsDataURL(file);
     }
@@ -1208,6 +1635,17 @@
       currentUser.avatar = "";
       document.getElementById("avatarFileInput").value = "";
       ysUpdateAvatarElements(currentUser);
+      ysNotify("Fotoğraf kaldırıldı", "tap");
+    }
+
+    function ysSyncGameIdUI() {
+      const idVal = (currentUser && currentUser.gameId) || "";
+      document.getElementById("storeGameIdLabel").textContent = idVal || "Belirlenmedi";
+      document.getElementById("profileGameIdInput").value = idVal;
+      const orderIdInp = document.getElementById("orderGameIdInput");
+      if (orderIdInp && !orderIdInp.value && idVal) {
+        orderIdInp.value = idVal;
+      }
     }
 
     function ysSaveProfile() {
@@ -1215,6 +1653,7 @@
       const errBox = document.getElementById("profileError");
       const newName = document.getElementById("profileNameInput").value.trim();
       const newUsername = document.getElementById("profileUsernameInput").value.trim();
+      const newGameId = document.getElementById("profileGameIdInput").value.trim();
 
       if (ysIsProtectedBrandName(newName) || ysIsProtectedBrandName(newUsername)) {
         ysTriggerLock();
@@ -1231,15 +1670,19 @@
       const oldUsername = currentUser.username;
       currentUser.name = newName;
       currentUser.username = newUsername;
+      currentUser.gameId = newGameId;
 
       if (!currentUser.isGuest) {
         accounts = accounts.map((acc) =>
-          acc.username === oldUsername ? { ...acc, name: newName, username: newUsername, avatar: currentUser.avatar } : acc
+          acc.username === oldUsername
+            ? { ...acc, name: newName, username: newUsername, gameId: newGameId, avatar: currentUser.avatar }
+            : acc
         );
         safeSet(ACCOUNTS_KEY, JSON.stringify(accounts));
         ysRenderSavedAccounts();
       }
 
+      ysNotify("Profil ve oyun içi ID kaydedildi", "order");
       ysSaveSession(currentUser);
     }
 
@@ -1258,7 +1701,10 @@
       document.getElementById("profileNameInput").value = currentUser.name;
       document.getElementById("profileUsernameInput").value = currentUser.username;
       document.getElementById("profileRoleBadge").textContent = currentUser.isGuest ? "Misafir" : "Üye";
+      ysSyncGameIdUI();
       ysUpdateAvatarElements(currentUser);
+      ysRenderOrders();
+      ysRenderChat();
       ysGoTab("store");
     }
 
@@ -1295,13 +1741,33 @@
       document.getElementById("registerForm").addEventListener("submit", ysHandleRegister);
       document.getElementById("guestLoginBtn").addEventListener("click", ysGuestLogin);
       document.getElementById("dayCycleBtn").addEventListener("click", ysToggleTimeMode);
-      document.getElementById("headerProfileBtn").addEventListener("click", () => ysGoTab("profile"));
+      document.getElementById("headerProfileBtn").addEventListener("click", () => {
+        ysNotify("Profil açıldı", "tap");
+        ysGoTab("profile");
+      });
+      document.getElementById("editGameIdJumpBtn").addEventListener("click", () => {
+        ysNotify("Oyun içi ID düzenleme", "tap");
+        ysGoTab("profile");
+      });
       document.getElementById("storeInfoBtn").addEventListener("click", () => ysOpenModal("Car Parking", "🚗"));
 
       document.querySelectorAll(".cat-card").forEach((card) => {
         card.addEventListener("click", () => {
-          ysOpenModal(card.dataset.badge || "Car Parking", card.dataset.symbol || "🚗");
+          const badge = card.dataset.badge || "Car Parking";
+          const symbol = card.dataset.symbol || "🚗";
+          const orderSelect = document.getElementById("orderCategory");
+          if (orderSelect && ["Coin", "Para", "Araba", "Hesap"].includes(badge)) {
+            orderSelect.value = badge;
+          }
+          ysOpenModal(badge, symbol);
         });
+      });
+
+      document.getElementById("orderForm").addEventListener("submit", ysHandleOrderSubmit);
+      document.getElementById("chatForm").addEventListener("submit", ysHandleChatSubmit);
+      document.getElementById("openTiktokDirectBtn").addEventListener("click", () => {
+        ysNotify("@yakupsefa31tt TikTok açılıyor", "tap");
+        ysOpenTiktokWithSummary("");
       });
 
       document.getElementById("uploadAvatarBtn").addEventListener("click", () => {
@@ -1312,9 +1778,18 @@
       document.getElementById("saveProfileBtn").addEventListener("click", ysSaveProfile);
       document.getElementById("logoutBtn").addEventListener("click", ysLogout);
 
-      document.getElementById("navStoreBtn").addEventListener("click", () => ysGoTab("store"));
-      document.getElementById("navChatBtn").addEventListener("click", () => ysGoTab("chat"));
-      document.getElementById("navProfileBtn").addEventListener("click", () => ysGoTab("profile"));
+      document.getElementById("navStoreBtn").addEventListener("click", () => {
+        ysNotify("Mağaza", "tap");
+        ysGoTab("store");
+      });
+      document.getElementById("navChatBtn").addEventListener("click", () => {
+        ysNotify("Sohbet", "tap");
+        ysGoTab("chat");
+      });
+      document.getElementById("navProfileBtn").addEventListener("click", () => {
+        ysNotify("Profil", "tap");
+        ysGoTab("profile");
+      });
     }
 
     ysCreateFlames();
