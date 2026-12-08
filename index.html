@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="YakupStore resmi sayfası. Car Parking Coin, Para, Araba ve Hesap kategorileriyle dijital mağaza." />
+  <title>YakupStore • Car Parking</title>
+  <style>
+    :root {
+      --bg-dark: #03120a;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --emerald-deep: #064e3b;
+      --mint: #ecfdf5;
+      --border: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--emerald-deep);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .flame-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.4) 0%, rgba(6, 40, 24, 0.92) 56%, var(--bg-dark) 100%);
+    }
+
+    .flame-glow-base {
+      position: absolute;
+      left: -18%;
+      right: -18%;
+      bottom: -10%;
+      height: 44%;
+      background:
+        radial-gradient(ellipse at 24% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%),
+        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.72) 0%, rgba(16, 185, 129, 0.54) 40%, transparent 72%),
+        radial-gradient(ellipse at 76% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%);
+      filter: blur(22px);
+      animation: pulseBase 3.2s ease-in-out infinite alternate;
+    }
+
+    .flame-tongue {
+      position: absolute;
+      bottom: -48px;
+      border-radius: 55% 45% 42% 58% / 75% 75% 25% 25%;
+      transform-origin: bottom center;
+      filter: blur(1.2px);
+      animation: riseFlame var(--dur, 4s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0;
+    }
+
+    .flame-green {
+      background: linear-gradient(to top, #059669 0%, #10b981 44%, #6ee7b7 78%, rgba(255, 255, 255, 0.94) 100%);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
+    }
+
+    .flame-white {
+      background: linear-gradient(to top, #10b981 0%, #a7f3d0 30%, #ffffff 75%, #ffffff 100%);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.75);
+    }
+
+    @keyframes riseFlame {
+      0% { transform: translate3d(0, 10px, 0) scaleX(1) scaleY(0.75); opacity: 0; }
+      15% { opacity: var(--op, 0.86); }
+      55% { transform: translate3d(var(--sway, 12px), -36vh, 0) scaleX(0.84) scaleY(1.16); opacity: calc(var(--op, 0.86) * 0.85); }
+      100% { transform: translate3d(calc(var(--sway, 12px) * -0.6), -78vh, 0) scaleX(0.45) scaleY(1.28); opacity: 0; }
+    }
+
+    @keyframes pulseBase {
+      0% { transform: scaleY(0.92); opacity: 0.78; }
+      100% { transform: scaleY(1.08); opacity: 1; }
+    }
+
+    .hidden { display: none !important; }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .auth-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+      perspective: 1100px;
+    }
+
+    .auth-card {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+      color: var(--emerald-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .brand-header {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--emerald-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span { color: var(--emerald); }
+
+    .brand-caption {
+      margin: 5px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #065f46;
+      opacity: 0.85;
+    }
+
+    .auth-tabs {
+      position: relative;
+      z-index: 30;
+      margin-top: 14px;
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 16px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      position: relative;
+      z-index: 31;
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .saved-accounts {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+    }
+
+    .saved-accounts-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald-dark);
+      margin-bottom: 6px;
+    }
+
+    .saved-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .saved-chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--emerald-deep);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .field { margin-top: 12px; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald-deep);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: #f8fffc;
+      color: var(--emerald-deep);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--emerald);
+      background: #ffffff;
+    }
+
+    .pass-box { position: relative; }
+
+    .pass-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--emerald-dark);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 6px;
+      touch-action: manipulation;
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      position: relative;
+      z-index: 30;
+      margin-top: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.32);
+    }
+
+    .btn-primary:active { transform: scale(0.985); }
+
+    .guest-wrap {
+      position: relative;
+      z-index: 30;
+      margin-top: 13px;
+      text-align: center;
+    }
+
+    .guest-btn {
+      position: relative;
+      z-index: 31;
+      border: none;
+      background: transparent;
+      color: var(--emerald-dark);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 8px 10px;
+    }
+
+    .main-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(4, 34, 21, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(167, 243, 208, 0.22);
+    }
+
+    .top-brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .top-title { color: #ffffff; font-size: 16px; font-weight: 900; line-height: 1.1; }
+    .top-title span { color: #6ee7b7; }
+    .top-sub { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #a7f3d0; }
+    .status-dot { width: 6px; height: 6px; border-radius: 999px; background: #6ee7b7; display: inline-block; }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--emerald-deep);
+      padding: 4px 10px 4px 5px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      max-width: 150px;
+    }
+
+    .avatar-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      object-fit: cover;
+      background: var(--emerald);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .scroll-body { flex: 1; overflow-y: auto; padding: 14px; }
+
+    .surface-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-store-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-store-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: var(--mint);
+      border: 1.5px solid var(--border);
+      color: var(--emerald-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .cat-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cat-card {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .cat-card:active { transform: scale(0.97); }
+
+    .cat-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--emerald-dark);
+    }
+
+    .cat-name { margin-top: 12px; font-size: 16px; font-weight: 900; color: var(--emerald-deep); }
+    .cat-note { margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--emerald-dark); }
+
+    .empty-center { height: 100%; display: flex; align-items: center; justify-content: center; }
+
+    .photo-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+    }
+
+    .avatar-large {
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3.5px solid var(--emerald);
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .photo-btns { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-sm-green {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 13px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-sm-red {
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 8px 12px;
+      background: #ffffff;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-secondary {
+      margin-top: 10px;
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: var(--mint);
+      color: var(--emerald-deep);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .bottom-bar {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(4, 34, 21, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(167, 243, 208, 0.22);
+    }
+
+    .nav-item {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 6px;
+      background: transparent;
+      color: #d1fae5;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lock-card { border: 2px solid #ef4444; }
+
+    .btn-danger {
+      margin-top: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 11px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+  <div id="flameStage" class="flame-stage" aria-hidden="true">
+    <div class="flame-glow-base"></div>
+  </div>
+
+  <!-- YakupStore İsim Güvenlik Kilidi -->
+  <div id="securityLockScreen" class="modal-backdrop hidden">
+    <div class="modal-card lock-card">
+      <div style="font-size:32px;font-weight:900;color:#dc2626;">!</div>
+      <h2 style="margin:8px 0 6px;font-size:19px;font-weight:900;color:#b91c1c;">GİRİŞ ENGELLENDİ</h2>
+      <p style="margin:0;font-size:13px;color:#334155;line-height:1.5;">
+        <strong>YakupStore</strong> marka adını veya benzerini kimse kullanamaz. Bu ismi kullandığın için siteye girişin engellendi.
+      </p>
+      <button type="button" id="resetLockBtn" class="btn-danger">Başka Bir Adla Tekrar Dene</button>
+    </div>
+  </div>
+
+  <!-- Yakında Sizlerle Modalı -->
+  <div id="comingSoonModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <span id="modalBadge" class="welcome-pill">CAR PARKING</span>
+      <div id="modalSymbol" style="margin:14px auto;width:58px;height:58px;border-radius:18px;background:#ecfdf5;border:1.5px solid #a7f3d0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#047857;">*</div>
+      <h3 style="margin:4px 0 6px;font-size:22px;font-weight:900;color:#064e3b;">Yakında sizlerle!</h3>
+      <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
+        Bu bölüm şu anda hazırlanıyor. Çok yakında <strong>YakupStore</strong> güvencesiyle aktif olacak.
+      </p>
+      <button type="button" id="closeModalBtn" class="btn-primary">Tamam</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- GİRİŞ / KAYDOL EKRANI -->
+    <section id="authScreen" class="auth-screen">
+      <div id="authCard" class="auth-card">
+        <div style="text-align:center;">
+          <span class="welcome-pill">Hoşgeldiniz 👋</span>
+          <div class="brand-header">
+            <div class="brand-badge">🔥</div>
+            <h1 class="brand-title">Yakup<span>Store</span></h1>
+          </div>
+          <p class="brand-caption">Car Parking • 3D Perspektif &amp; Marka Korumalı Mağaza</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="tabLoginBtn" type="button" class="auth-tab active">Giriş Yap</button>
+          <button id="tabRegisterBtn" type="button" class="auth-tab">Kaydol</button>
+        </div>
+
+        <div id="savedAccountsBox" class="saved-accounts hidden">
+          <div class="saved-accounts-title">Hafızadaki Hesaplar</div>
+          <div id="savedAccountsList" class="saved-chips"></div>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginUsername" class="field-label">Kullanıcı Adınız</label>
+            <input id="loginUsername" type="text" autocomplete="username" placeholder="Örn: ahmet_yilmaz" class="field-input" />
+          </div>
+          <div class="field">
+            <label for="loginPassword" class="field-label">Şifreniz</label>
+            <div class="pass-box">
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" class="field-input" style="padding-right:62px;" />
+              <button type="button" id="toggleLoginPassBtn" class="pass-btn">Göster</button>
+            </div>
+          </div>
+          <div id="loginError" class="error-msg hidden"></div>
+          <button type="submit" id="loginSubmitBtn" class="btn-primary">Giriş Yap →</button>
+        </form>
+
+        <form id="registerForm" class="hidden" novalidate>
+          <div class="field">
+            <label for="regName" class="field-label">Adınız</label>
+            <input id="regName" type="text" placeholder="Adınızı yazın" class="field-input" />
+          </div>
+          <div class="field">
+            <label for="regUsername" class="field-label">Kullanıcı Adınız</label>
+            <input id="regUsername" type="text" placeholder="Örn: oyuncu_01" class="field-input" />
+          </div>
+          <div class="field">
+            <label for="regPassword" class="field-label">Şifre Oluşturun</label>
+            <div class="pass-box">
+              <input id="regPassword" type="password" placeholder="En az 4 karakter" class="field-input" style="padding-right:62px;" />
+              <button type="button" id="toggleRegPassBtn" class="pass-btn">Göster</button>
+            </div>
+          </div>
+          <div id="registerError" class="error-msg hidden"></div>
+          <button type="submit" id="registerSubmitBtn" class="btn-primary">Hesap Oluştur &amp; Kaydol →</button>
+        </form>
+
+        <div class="guest-wrap">
+          <button type="button" id="guestLoginBtn" class="guest-btn">Standart Misafir Girişi ile Keşfet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANA UYGULAMA EKRANI -->
+    <main id="appScreen" class="main-screen hidden">
+      <header class="top-header">
+        <div class="top-brand-left">
+          <div class="brand-badge" style="width:34px;height:34px;font-size:16px;border-radius:11px;">🔥</div>
+          <div>
+            <div class="top-title">Yakup<span>Store</span></div>
+            <div class="top-sub"><span class="status-dot"></span><span>Car Parking Aktif</span></div>
+          </div>
+        </div>
+        <button type="button" id="headerProfileBtn" class="profile-pill">
+          <span id="headerAvatar" class="avatar-mini">Y</span>
+          <span id="headerName">Kullanıcı</span>
+        </button>
+      </header>
+
+      <div class="scroll-body">
+        <!-- MAĞAZA SEKMESİ -->
+        <section id="tabStore">
+          <div class="surface-card">
+            <span class="welcome-pill">Car Parking Vitrin</span>
+            <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;color:#064e3b;">Hoşgeldiniz, <span id="welcomeUser">Oyuncu</span></h2>
+            <p style="margin:0;font-size:12px;color:#065f46;line-height:1.45;">
+              Sadece <strong>Car Parking</strong> kategorilerini seç veya hazır ilan açılışı için bildirim bırak.
+            </p>
+          </div>
+
+          <div id="emptyStoreBox" class="empty-store-box">
+            <div class="empty-store-icon">CPM</div>
+            <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:#064e3b;">Henüz Car Parking ilanı yok</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:#065f46;line-height:1.45;">
+              İlanlar şu an açılış aşamasında. Aşağıdaki Car Parking kategorilerinden dilediğini seçebilirsin.
+            </p>
+            <button type="button" id="storeInfoBtn" class="btn-sm-green">İlan Açılışı Hakkında Bilgi</button>
+          </div>
+
+          <div class="cat-grid">
+            <button type="button" class="cat-card" data-badge="Coin" data-symbol="🪙">
+              <div class="cat-icon-box">🪙</div>
+              <div class="cat-name">Coin</div>
+              <div class="cat-note">Car Parking Coin</div>
+            </button>
+            <button type="button" class="cat-card" data-badge="Para" data-symbol="💵">
+              <div class="cat-icon-box">💵</div>
+              <div class="cat-name">Para</div>
+              <div class="cat-note">Oyun İçi Bakiye</div>
+            </button>
+            <button type="button" class="cat-card" data-badge="Araba" data-symbol="🏎️">
+              <div class="cat-icon-box">🏎️</div>
+              <div class="cat-name">Araba</div>
+              <div class="cat-note">Özel &amp; Modifiye Araç</div>
+            </button>
+            <button type="button" class="cat-card" data-badge="Hesap" data-symbol="🎮">
+              <div class="cat-icon-box">🎮</div>
+              <div class="cat-name">Hesap</div>
+              <div class="cat-note">Hazır Car Parking Hesap</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- SOHBET SEKMESİ -->
+        <section id="tabChat" class="empty-center hidden">
+          <div class="surface-card" style="text-align:center;width:100%;">
+            <span class="welcome-pill">Mesajlaşma</span>
+            <h3 style="margin:10px 0 6px;font-size:19px;font-weight:900;color:#064e3b;">Sohbet Kutusu Boş</h3>
+            <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
+              Car Parking ilanları aktif olduğunda satıcılarla doğrudan buradan görüşebileceksin.
+            </p>
+          </div>
+        </section>
+
+        <!-- PROFİL SEKMESİ -->
+        <section id="tabProfile" class="hidden">
+          <div class="surface-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:18px;font-weight:900;color:#064e3b;">Profil Ayarları</h3>
+              <span id="profileRoleBadge" class="welcome-pill">Üye</span>
+            </div>
+
+            <div class="photo-panel">
+              <div id="profileAvatarPreview" class="avatar-large">Y</div>
+              <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+              <div class="photo-btns">
+                <button type="button" id="uploadAvatarBtn" class="btn-sm-green">Fotoğraf Yükle</button>
+                <button type="button" id="removeAvatarBtn" class="btn-sm-red">Fotoğrafı Kaldır</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="profileNameInput" class="field-label">Görünen Ad</label>
+              <input id="profileNameInput" type="text" class="field-input" placeholder="Adınız" />
+            </div>
+
+            <div class="field">
+              <label for="profileUsernameInput" class="field-label">Kullanıcı Adı</label>
+              <input id="profileUsernameInput" type="text" class="field-input" placeholder="kullanici_adi" />
+            </div>
+
+            <div id="profileError" class="error-msg hidden"></div>
+
+            <button type="button" id="saveProfileBtn" class="btn-primary">Değişiklikleri Kaydet</button>
+            <button type="button" id="logoutBtn" class="btn-secondary">Çıkış Yap</button>
+          </div>
+        </section>
+      </div>
+
+      <nav class="bottom-bar">
+        <button id="navStoreBtn" type="button" class="nav-item active">Mağaza</button>
+        <button id="navChatBtn" type="button" class="nav-item">Sohbet</button>
+        <button id="navProfileBtn" type="button" class="nav-item">Profil</button>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    const ACCOUNTS_KEY = "yakupstore_accounts_v1";
+    const SESSION_KEY = "yakupstore_session_v1";
+    const LOCK_KEY = "yakupstore_name_lock_v1";
+    const memStore = {};
+
+    function safeGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (_) {
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+      }
+    }
+
+    function safeSet(key, value) {
+      memStore[key] = String(value);
+      try {
+        window.localStorage.setItem(key, String(value));
+      } catch (_) {}
+    }
+
+    function safeRemove(key) {
+      delete memStore[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (_) {}
+    }
+
+    function safeParseJSON(raw, fallback) {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    let accounts = safeParseJSON(safeGet(ACCOUNTS_KEY), []);
+    if (!Array.isArray(accounts)) accounts = [];
+    let currentUser = safeParseJSON(safeGet(SESSION_KEY), null);
+
+    function ysCreateFlames() {
+      const stage = document.getElementById("flameStage");
+      if (!stage) return;
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const tongue = document.createElement("div");
+        const isWhite = i % 3 === 0;
+        tongue.className = "flame-tongue " + (isWhite ? "flame-white" : "flame-green");
+        const w = 18 + ((i * 7) % 26);
+        const h = 75 + ((i * 19) % 115);
+        tongue.style.width = w + "px";
+        tongue.style.height = h + "px";
+        tongue.style.left = ((i * 4.3) % 96) + "%";
+        tongue.style.setProperty("--dur", (2.8 + (i % 5) * 0.65) + "s");
+        tongue.style.setProperty("--delay", ((i % 7) * -0.45) + "s");
+        tongue.style.setProperty("--sway", ((i % 2 === 0 ? 1 : -1) * (8 + (i % 14))) + "px");
+        tongue.style.setProperty("--op", isWhite ? "0.78" : "0.88");
+        stage.appendChild(tongue);
+      }
+    }
+
+    function ysIsProtectedBrandName(val) {
+      const clean = (val || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      return clean.includes("yakupstore") || clean.includes("yakup_store");
+    }
+
+    function ysTriggerLock() {
+      safeSet(LOCK_KEY, "1");
+      document.getElementById("securityLockScreen").classList.remove("hidden");
+    }
+
+    function ysResetLock() {
+      safeRemove(LOCK_KEY);
+      document.getElementById("securityLockScreen").classList.add("hidden");
+      document.getElementById("loginUsername").value = "";
+      document.getElementById("regUsername").value = "";
+    }
+
+    function ysSwitchAuth(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
+      document.getElementById("tabRegisterBtn").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("registerError").classList.add("hidden");
+    }
+
+    function ysTogglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "Gizle" : "Göster";
+    }
+
+    function ysSaveSession(user) {
+      currentUser = user;
+      safeSet(SESSION_KEY, JSON.stringify(user));
+      ysRenderApp();
+    }
+
+    function ysHandleLogin(e) {
+      if (e) e.preventDefault();
+      const errBox = document.getElementById("loginError");
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!username || !password) {
+        errBox.textContent = "Kullanıcı adı ve şifre zorunludur.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (ysIsProtectedBrandName(username)) {
+        ysTriggerLock();
+        return;
+      }
+
+      const found = accounts.find(
+        (acc) => acc.username.toLowerCase() === username.toLowerCase() && acc.password === password
+      );
+
+      if (!found) {
+        errBox.textContent = "Kullanıcı adı veya şifre hatalı.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      ysSaveSession({ ...found, isGuest: false });
+    }
+
+    function ysHandleRegister(e) {
+      if (e) e.preventDefault();
+      const errBox = document.getElementById("registerError");
+      const name = document.getElementById("regName").value.trim();
+      const username = document.getElementById("regUsername").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      if (!name || !username || password.length < 4) {
+        errBox.textContent = "Ad, kullanıcı adı ve en az 4 karakter şifre girin.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (ysIsProtectedBrandName(name) || ysIsProtectedBrandName(username)) {
+        ysTriggerLock();
+        return;
+      }
+
+      const exists = accounts.some((acc) => acc.username.toLowerCase() === username.toLowerCase());
+      if (exists) {
+        errBox.textContent = "Bu kullanıcı adı zaten kayıtlı.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const newUser = {
+        name,
+        username,
+        password,
+        avatar: "",
+        isGuest: false
+      };
+
+      accounts.push(newUser);
+      safeSet(ACCOUNTS_KEY, JSON.stringify(accounts));
+      errBox.classList.add("hidden");
+      ysRenderSavedAccounts();
+      ysSaveSession(newUser);
+    }
+
+    function ysGuestLogin() {
+      ysSaveSession({
+        name: "Misafir",
+        username: "misafir",
+        avatar: "",
+        isGuest: true
+      });
+    }
+
+    function ysLogout() {
+      currentUser = null;
+      safeRemove(SESSION_KEY);
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      ysRenderSavedAccounts();
+    }
+
+    function ysRenderSavedAccounts() {
+      const box = document.getElementById("savedAccountsBox");
+      const list = document.getElementById("savedAccountsList");
+      if (!accounts.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      list.innerHTML = "";
+      accounts.forEach((acc) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "saved-chip";
+        chip.textContent = "@" + acc.username;
+        chip.addEventListener("click", () => {
+          ysSwitchAuth("login");
+          document.getElementById("loginUsername").value = acc.username;
+          document.getElementById("loginPassword").value = acc.password;
+        });
+        list.appendChild(chip);
+      });
+    }
+
+    function ysGoTab(tab) {
+      document.getElementById("tabStore").classList.toggle("hidden", tab !== "store");
+      document.getElementById("tabChat").classList.toggle("hidden", tab !== "chat");
+      document.getElementById("tabProfile").classList.toggle("hidden", tab !== "profile");
+
+      document.getElementById("navStoreBtn").classList.toggle("active", tab === "store");
+      document.getElementById("navChatBtn").classList.toggle("active", tab === "chat");
+      document.getElementById("navProfileBtn").classList.toggle("active", tab === "profile");
+    }
+
+    function ysOpenModal(badge, symbol) {
+      document.getElementById("modalBadge").textContent = badge;
+      document.getElementById("modalSymbol").textContent = symbol;
+      document.getElementById("comingSoonModal").classList.remove("hidden");
+    }
+
+    function ysCloseModal() {
+      document.getElementById("comingSoonModal").classList.add("hidden");
+    }
+
+    function ysUpdateAvatarElements(user) {
+      const initial = ((user && user.name) || "Y").trim().charAt(0).toUpperCase() || "Y";
+      const mini = document.getElementById("headerAvatar");
+      const large = document.getElementById("profileAvatarPreview");
+
+      if (user && user.avatar) {
+        mini.innerHTML = `<img src="${user.avatar}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;" />`;
+        large.innerHTML = `<img src="${user.avatar}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;" />`;
+      } else {
+        mini.textContent = initial;
+        large.textContent = initial;
+      }
+    }
+
+    function ysHandleAvatarUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUser) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentUser.avatar = reader.result;
+        ysUpdateAvatarElements(currentUser);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function ysRemoveAvatar() {
+      if (!currentUser) return;
+      currentUser.avatar = "";
+      document.getElementById("avatarFileInput").value = "";
+      ysUpdateAvatarElements(currentUser);
+    }
+
+    function ysSaveProfile() {
+      if (!currentUser) return;
+      const errBox = document.getElementById("profileError");
+      const newName = document.getElementById("profileNameInput").value.trim();
+      const newUsername = document.getElementById("profileUsernameInput").value.trim();
+
+      if (ysIsProtectedBrandName(newName) || ysIsProtectedBrandName(newUsername)) {
+        ysTriggerLock();
+        return;
+      }
+
+      if (!newName || !newUsername) {
+        errBox.textContent = "Ad ve kullanıcı adı boş olamaz.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      const oldUsername = currentUser.username;
+      currentUser.name = newName;
+      currentUser.username = newUsername;
+
+      if (!currentUser.isGuest) {
+        accounts = accounts.map((acc) =>
+          acc.username === oldUsername ? { ...acc, name: newName, username: newUsername, avatar: currentUser.avatar } : acc
+        );
+        safeSet(ACCOUNTS_KEY, JSON.stringify(accounts));
+        ysRenderSavedAccounts();
+      }
+
+      ysSaveSession(currentUser);
+    }
+
+    function ysRenderApp() {
+      if (!currentUser) {
+        document.getElementById("authScreen").classList.remove("hidden");
+        document.getElementById("appScreen").classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+
+      document.getElementById("headerName").textContent = currentUser.name;
+      document.getElementById("welcomeUser").textContent = currentUser.name;
+      document.getElementById("profileNameInput").value = currentUser.name;
+      document.getElementById("profileUsernameInput").value = currentUser.username;
+      document.getElementById("profileRoleBadge").textContent = currentUser.isGuest ? "Misafir" : "Üye";
+      ysUpdateAvatarElements(currentUser);
+      ysGoTab("store");
+    }
+
+    function ysSetup3DTilt() {
+      const card = document.getElementById("authCard");
+      const screen = document.getElementById("authScreen");
+      if (!card || !screen) return;
+
+      screen.addEventListener("pointermove", (e) => {
+        if (window.innerWidth < 600) return;
+        const rect = screen.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+
+      screen.addEventListener("pointerleave", () => {
+        card.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+
+    function ysBindEvents() {
+      document.getElementById("resetLockBtn").addEventListener("click", ysResetLock);
+      document.getElementById("closeModalBtn").addEventListener("click", ysCloseModal);
+      document.getElementById("tabLoginBtn").addEventListener("click", () => ysSwitchAuth("login"));
+      document.getElementById("tabRegisterBtn").addEventListener("click", () => ysSwitchAuth("register"));
+      document.getElementById("toggleLoginPassBtn").addEventListener("click", function () {
+        ysTogglePass("loginPassword", this);
+      });
+      document.getElementById("toggleRegPassBtn").addEventListener("click", function () {
+        ysTogglePass("regPassword", this);
+      });
+      document.getElementById("loginForm").addEventListener("submit", ysHandleLogin);
+      document.getElementById("registerForm").addEventListener("submit", ysHandleRegister);
+      document.getElementById("guestLoginBtn").addEventListener("click", ysGuestLogin);
+      document.getElementById("headerProfileBtn").addEventListener("click", () => ysGoTab("profile"));
+      document.getElementById("storeInfoBtn").addEventListener("click", () => ysOpenModal("Car Parking", "🚗"));
+
+      document.querySelectorAll(".cat-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          ysOpenModal(card.dataset.badge || "Car Parking", card.dataset.symbol || "🚗");
+        });
+      });
+
+      document.getElementById("uploadAvatarBtn").addEventListener("click", () => {
+        document.getElementById("avatarFileInput").click();
+      });
+      document.getElementById("avatarFileInput").addEventListener("change", ysHandleAvatarUpload);
+      document.getElementById("removeAvatarBtn").addEventListener("click", ysRemoveAvatar);
+      document.getElementById("saveProfileBtn").addEventListener("click", ysSaveProfile);
+      document.getElementById("logoutBtn").addEventListener("click", ysLogout);
+
+      document.getElementById("navStoreBtn").addEventListener("click", () => ysGoTab("store"));
+      document.getElementById("navChatBtn").addEventListener("click", () => ysGoTab("chat"));
+      document.getElementById("navProfileBtn").addEventListener("click", () => ysGoTab("profile"));
+    }
+
+    ysCreateFlames();
+    ysSetup3DTilt();
+    ysBindEvents();
+    ysRenderSavedAccounts();
+
+    if (safeGet(LOCK_KEY) === "1") {
+      document.getElementById("securityLockScreen").classList.remove("hidden");
+    } else if (currentUser) {
+      ysRenderApp();
+    }
+  </script>
+</body>
+</html>
