@@ -4,15 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="description" content="YakupStore resmi sayfası. Coin, Para, Araba ve Hesap kategorileriyle dijital mağaza." />
-  <title>YakupStore</title>
+  <title>YakupStore | Yeni Nesil Dijital Mağaza</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-dark: #03120a;
-      --emerald: #10b981;
-      --emerald-dark: #047857;
-      --emerald-deep: #064e3b;
-      --mint: #ecfdf5;
-      --border: #a7f3d0;
+      --ys-bg-dark: #04150d;
+      --ys-emerald: #10b981;
+      --ys-mint: #ecfdf5;
     }
 
     * {
@@ -26,33 +24,32 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: var(--bg-dark);
-      color: var(--emerald-deep);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--ys-bg-dark);
+      color: #064e3b;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Alev Arka Planı */
     .flame-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.4) 0%, rgba(6, 40, 24, 0.92) 56%, var(--bg-dark) 100%);
+      background: radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.36) 0%, rgba(4, 21, 13, 0.92) 62%, #020b07 100%);
     }
 
     .flame-glow-base {
       position: absolute;
-      left: -18%;
-      right: -18%;
-      bottom: -10%;
+      left: -15%;
+      right: -15%;
+      bottom: -8%;
       height: 44%;
       background:
-        radial-gradient(ellipse at 24% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%),
-        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.72) 0%, rgba(16, 185, 129, 0.54) 40%, transparent 72%),
-        radial-gradient(ellipse at 76% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%);
+        radial-gradient(ellipse at 25% 85%, rgba(255, 255, 255, 0.45) 0%, rgba(52, 211, 153, 0.35) 35%, transparent 70%),
+        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.65) 0%, rgba(16, 185, 129, 0.52) 38%, transparent 72%),
+        radial-gradient(ellipse at 78% 85%, rgba(255, 255, 255, 0.45) 0%, rgba(52, 211, 153, 0.35) 35%, transparent 70%);
       filter: blur(22px);
-      animation: pulseBase 3.2s ease-in-out infinite alternate;
+      animation: basePulse 3.4s ease-in-out infinite alternate;
     }
 
     .flame-tongue {
@@ -60,47 +57,76 @@
       bottom: -48px;
       border-radius: 55% 45% 42% 58% / 75% 75% 25% 25%;
       transform-origin: bottom center;
-      filter: blur(1.2px);
-      animation: riseFlame var(--dur, 4s) ease-in infinite;
+      filter: blur(1.5px);
+      animation: riseFlame var(--dur, 4.2s) ease-in infinite;
       animation-delay: var(--delay, 0s);
       opacity: 0;
     }
 
     .flame-green {
-      background: linear-gradient(to top, #059669 0%, #10b981 44%, #6ee7b7 78%, rgba(255, 255, 255, 0.94) 100%);
+      background: linear-gradient(to top, #059669 0%, #10b981 42%, #6ee7b7 78%, rgba(255, 255, 255, 0.92) 100%);
       box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
     }
 
     .flame-white {
-      background: linear-gradient(to top, #10b981 0%, #a7f3d0 30%, #ffffff 75%, #ffffff 100%);
-      box-shadow: 0 0 26px rgba(255, 255, 255, 0.75);
+      background: linear-gradient(to top, #10b981 0%, #a7f3d0 32%, #ffffff 75%, rgba(255, 255, 255, 0.98) 100%);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.72);
     }
 
-    /* Performans Modu (Hafif Alevler) */
     body.perf-mode .flame-tongue {
       animation: none !important;
       display: none !important;
     }
+
     body.perf-mode .flame-glow-base {
       animation: none !important;
-      opacity: 0.75;
+      opacity: 0.72;
     }
 
     @keyframes riseFlame {
-      0% { transform: translate3d(0, 10px, 0) scaleX(1) scaleY(0.75); opacity: 0; }
-      15% { opacity: var(--op, 0.86); }
-      55% { transform: translate3d(var(--sway, 12px), -36vh, 0) scaleX(0.84) scaleY(1.16); opacity: calc(var(--op, 0.86) * 0.85); }
-      100% { transform: translate3d(calc(var(--sway, 12px) * -0.6), -78vh, 0) scaleX(0.45) scaleY(1.28); opacity: 0; }
+      0% {
+        transform: translate3d(0, 12px, 0) scaleX(1) scaleY(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: var(--peak-opacity, 0.88);
+      }
+      52% {
+        transform: translate3d(var(--sway, 14px), -36vh, 0) scaleX(0.84) scaleY(1.15) rotate(var(--tilt, 6deg));
+        opacity: calc(var(--peak-opacity, 0.88) * 0.85);
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 14px) * -0.65), -78vh, 0) scaleX(0.45) scaleY(1.3) rotate(calc(var(--tilt, 6deg) * -1));
+        opacity: 0;
+      }
     }
 
-    @keyframes pulseBase {
+    @keyframes basePulse {
       0% { transform: scaleY(0.92); opacity: 0.78; }
       100% { transform: scaleY(1.08); opacity: 1; }
     }
 
-    .hidden { display: none !important; }
+    .perspective-wrap {
+      perspective: 1100px;
+    }
 
-    /* Şık Marka Bildirim Bandı (Toast) */
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     .ys-toast {
       position: fixed;
       top: 14px;
@@ -131,864 +157,700 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
-
-    .app-shell {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 440px;
-      height: 100dvh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .auth-screen {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
-      perspective: 1100px;
-    }
-
-    .auth-card {
-      position: relative;
-      z-index: 20;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid var(--border);
-      border-radius: 28px;
-      padding: 20px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
-    }
-
-    .welcome-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-      color: var(--emerald-dark);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 13px;
-      border-radius: 999px;
-    }
-
-    .brand-header {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #34d399, #059669);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      font-weight: 900;
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 25px;
-      font-weight: 900;
-      color: var(--emerald-deep);
-      letter-spacing: -0.02em;
-    }
-
-    .brand-title span { color: var(--emerald); }
-
-    .brand-caption {
-      margin: 5px 0 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: #065f46;
-      opacity: 0.85;
-    }
-
-    .auth-tabs {
-      position: relative;
-      z-index: 30;
-      margin-top: 14px;
-      display: flex;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 16px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-    }
-
-    .auth-tab {
-      position: relative;
-      z-index: 31;
-      flex: 1 1 0;
-      min-width: 0;
-      white-space: nowrap;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 8px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--emerald-deep);
-      background: transparent;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .auth-tab.active {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
-    }
-
-    .saved-accounts {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 15px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-    }
-
-    .saved-accounts-title {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--emerald-dark);
-      margin-bottom: 6px;
-    }
-
-    .saved-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .saved-chip {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--emerald-deep);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .field { margin-top: 12px; }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--emerald-deep);
-      margin-bottom: 5px;
-    }
-
-    .field-input {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      background: #f8fffc;
-      color: var(--emerald-deep);
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .field-input:focus {
-      border-color: var(--emerald);
-      background: #ffffff;
-    }
-
-    .pass-box { position: relative; }
-
-    .pass-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--emerald-dark);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .error-msg {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #b91c1c;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn-primary {
-      position: relative;
-      z-index: 30;
-      margin-top: 14px;
-      width: 100%;
-      border: none;
-      border-radius: 15px;
-      padding: 12px 14px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.32);
-    }
-
-    .btn-primary:active { transform: scale(0.985); }
-
-    .guest-wrap {
-      position: relative;
-      z-index: 30;
-      margin-top: 13px;
-      text-align: center;
-    }
-
-    .guest-btn {
-      position: relative;
-      z-index: 31;
-      border: none;
-      background: transparent;
-      color: var(--emerald-dark);
-      font-size: 12px;
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      touch-action: manipulation;
-      padding: 8px 10px;
-    }
-
-    .main-screen {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .top-header {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: rgba(4, 34, 21, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(167, 243, 208, 0.22);
-    }
-
-    .top-brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .top-title { color: #ffffff; font-size: 16px; font-weight: 900; line-height: 1.1; }
-    .top-title span { color: #6ee7b7; }
-    .top-sub { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #a7f3d0; }
-    .status-dot { width: 6px; height: 6px; border-radius: 999px; background: #6ee7b7; display: inline-block; }
-
-    .profile-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      border-radius: 999px;
-      background: #ffffff;
-      color: var(--emerald-deep);
-      padding: 4px 10px 4px 5px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      max-width: 150px;
-    }
-
-    .avatar-mini {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      object-fit: cover;
-      background: var(--emerald);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .scroll-body { flex: 1; overflow-y: auto; padding: 14px; }
-
-    .surface-card {
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
-      margin-bottom: 12px;
-    }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .cat-card {
-      border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 22px;
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
-    }
-
-    .cat-card:active { transform: scale(0.97); }
-
-    .cat-icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--emerald-dark);
-    }
-
-    .cat-name { margin-top: 12px; font-size: 16px; font-weight: 900; color: var(--emerald-deep); }
-    .cat-note { margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--emerald-dark); }
-
-    .empty-center { height: 100%; display: flex; align-items: center; justify-content: center; }
-
-    .photo-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-      border-radius: 18px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-    }
-
-    .avatar-large {
-      width: 90px;
-      height: 90px;
-      border-radius: 999px;
-      object-fit: cover;
-      border: 3.5px solid var(--emerald);
-      background: linear-gradient(135deg, #10b981, #047857);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      font-weight: 900;
-    }
-
-    .photo-btns { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-
-    .btn-sm-green {
-      border: none;
-      border-radius: 12px;
-      padding: 8px 13px;
-      background: var(--emerald);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .btn-sm-red {
-      border: 1px solid #fecaca;
-      border-radius: 12px;
-      padding: 8px 12px;
-      background: #ffffff;
-      color: #b91c1c;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .btn-secondary {
-      margin-top: 10px;
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 11px;
-      background: var(--mint);
-      color: var(--emerald-deep);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .btn-outline-danger {
-      margin-top: 8px;
-      width: 100%;
-      border: 1.5px solid #fecaca;
-      border-radius: 14px;
-      padding: 10px;
-      background: #fef2f2;
-      color: #b91c1c;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    /* Ayar Satırı & Anahtar (Toggle) */
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-      margin-top: 10px;
-    }
-
-    .switch-btn {
-      width: 48px;
-      height: 28px;
-      border-radius: 999px;
-      border: none;
-      background: #cbd5e1;
-      padding: 3px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .switch-btn.on {
-      background: var(--emerald);
-    }
-
-    .switch-knob {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .switch-btn.on .switch-knob {
-      transform: translateX(20px);
-    }
-
-    .bottom-bar {
-      flex-shrink: 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      padding: 8px 10px;
-      background: rgba(4, 34, 21, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(167, 243, 208, 0.22);
-    }
-
-    .nav-item {
-      border: none;
-      border-radius: 14px;
-      padding: 10px 6px;
-      background: transparent;
-      color: #d1fae5;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .nav-item.active {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 340px;
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 22px 20px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .lock-card { border: 2px solid #ef4444; }
-
-    .btn-danger {
-      margin-top: 14px;
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 11px;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .modal-btn-row {
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-    }
   </style>
 </head>
 <body>
-  <!-- Üst Bildirim Bandı (Toast) -->
+  <!-- Bildirim Bandı -->
   <div id="ysToast" class="ys-toast" role="status" aria-live="polite">
     <span>🔥</span>
     <span id="ysToastText">İşlem tamamlandı</span>
   </div>
 
+  <!-- Yeşil ve Beyaz Alev Arka Planı -->
   <div id="flameStage" class="flame-stage" aria-hidden="true">
     <div class="flame-glow-base"></div>
   </div>
 
-  <!-- YakupStore İsim Güvenlik Kilidi -->
-  <div id="securityLockScreen" class="modal-backdrop hidden">
-    <div class="modal-card lock-card">
-      <div style="font-size:32px;font-weight:900;color:#dc2626;">!</div>
-      <h2 style="margin:8px 0 6px;font-size:19px;font-weight:900;color:#b91c1c;">GİRİŞ ENGELLENDİ</h2>
-      <p style="margin:0;font-size:13px;color:#334155;line-height:1.5;">
+  <!-- YakupStore İsim Güvenlik Kilidi Ekranı -->
+  <div id="securityLockScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-red-950/95 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-3xl bg-white border-2 border-red-500 p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-100 text-3xl text-red-600">
+        🚫
+      </div>
+      <h2 class="text-xl font-black text-red-700">GİRİŞ ENGELLENDİ</h2>
+      <p class="mt-2 text-sm font-medium text-slate-700 leading-relaxed">
         <strong>YakupStore</strong> marka adını veya benzerini kimse kullanamaz. Bu ismi kullandığın için siteye girişin engellendi.
       </p>
-      <button type="button" onclick="ysResetLock()" class="btn-danger">Başka Bir Adla Tekrar Dene</button>
+      <button
+        type="button"
+        onclick="ysResetLock()"
+        class="mt-5 w-full rounded-2xl bg-red-600 hover:bg-red-700 active:scale-[0.99] py-3 text-sm font-bold text-white transition cursor-pointer"
+      >
+        Başka Bir Adla Tekrar Dene
+      </button>
     </div>
   </div>
 
-  <!-- Yakında Sizlerle Modalı -->
-  <div id="comingSoonModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <span id="modalBadge" class="welcome-pill">KATEGORİ</span>
-      <div id="modalSymbol" style="margin:14px auto;width:58px;height:58px;border-radius:18px;background:#ecfdf5;border:1.5px solid #a7f3d0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#047857;">*</div>
-      <h3 style="margin:4px 0 6px;font-size:22px;font-weight:900;color:#064e3b;">Yakında sizlerle!</h3>
-      <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
+  <!-- Yakında Sizlerle Modal Penceresi -->
+  <div id="comingSoonModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-3xl bg-white border border-emerald-200 p-6 text-center shadow-2xl">
+      <div id="modalCategoryBadge" class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+        KATEGORİ
+      </div>
+      <div id="modalCategoryIcon" class="mx-auto my-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-3xl text-white shadow-lg shadow-emerald-500/30">
+        ✨
+      </div>
+      <h3 class="text-2xl font-black text-emerald-950">Yakında sizlerle!</h3>
+      <p class="mt-2 text-sm text-emerald-800/80">
         Bu bölüm şu anda hazırlanıyor. Çok yakında <strong>YakupStore</strong> güvencesiyle aktif olacak.
       </p>
-      <button type="button" onclick="ysCloseModal()" class="btn-primary">Tamam</button>
+      <button
+        type="button"
+        onclick="ysCloseModal()"
+        class="mt-5 w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition cursor-pointer"
+      >
+        Tamam
+      </button>
     </div>
   </div>
 
-  <!-- Çıkış / Hafıza Temizleme Onay Modalı -->
-  <div id="confirmModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <span class="welcome-pill">ONAY GEREKLİ</span>
-      <h3 id="confirmTitle" style="margin:12px 0 6px;font-size:19px;font-weight:900;color:#064e3b;">Emin misiniz?</h3>
-      <p id="confirmDesc" style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
+  <!-- Onay Modal Penceresi -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-3xl bg-white border border-emerald-200 p-6 text-center shadow-2xl">
+      <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+        ONAY GEREKLİ
+      </div>
+      <h3 id="confirmTitle" class="mt-3 text-lg font-black text-emerald-950">Emin misiniz?</h3>
+      <p id="confirmDesc" class="mt-1.5 text-xs text-emerald-800/80 leading-relaxed">
         Bu işlemi onaylıyor musunuz?
       </p>
-      <div class="modal-btn-row">
-        <button type="button" onclick="ysCloseConfirm()" class="btn-secondary" style="margin-top:0;">Vazgeç</button>
-        <button id="confirmActionBtn" type="button" class="btn-danger" style="margin-top:0;">Onayla</button>
+      <div class="mt-5 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onclick="ysCloseConfirm()"
+          class="w-full rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-900 transition cursor-pointer"
+        >
+          Vazgeç
+        </button>
+        <button
+          id="confirmActionBtn"
+          type="button"
+          class="w-full rounded-2xl bg-red-600 hover:bg-red-700 py-2.5 text-xs font-extrabold text-white shadow transition cursor-pointer"
+        >
+          Onayla
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="app-shell">
+  <div class="relative z-10 mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden">
     <!-- GİRİŞ / KAYDOL EKRANI -->
-    <section id="authScreen" class="auth-screen">
-      <div id="authCard" class="auth-card">
-        <div style="text-align:center;">
-          <span class="welcome-pill">Hoşgeldiniz 👋</span>
-          <div class="brand-header">
-            <div class="brand-badge">🔥</div>
-            <h1 class="brand-title">Yakup<span>Store</span></h1>
-          </div>
-          <p class="brand-caption">3D Perspektif • Kalıcı Hafızalı &amp; Marka Korumalı Dijital Mağaza</p>
-        </div>
-
-        <div class="auth-tabs">
-          <button id="tabLoginBtn" type="button" onclick="ysSwitchAuth('login')" class="auth-tab active">Giriş Yap</button>
-          <button id="tabRegisterBtn" type="button" onclick="ysSwitchAuth('register')" class="auth-tab">Kaydol</button>
-        </div>
-
-        <div id="savedAccountsBox" class="saved-accounts hidden">
-          <div class="saved-accounts-title">Hafızadaki Hesaplar</div>
-          <div id="savedAccountsList" class="saved-chips"></div>
-        </div>
-
-        <form id="loginForm" onsubmit="ysHandleLogin(event)">
-          <div class="field">
-            <label for="loginUsername" class="field-label">Kullanıcı Adınız</label>
-            <input id="loginUsername" type="text" required autocomplete="username" placeholder="Örn: ahmet_yilmaz" class="field-input" />
-          </div>
-          <div class="field">
-            <label for="loginPassword" class="field-label">Şifreniz</label>
-            <div class="pass-box">
-              <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="field-input" style="padding-right:62px;" />
-              <button type="button" onclick="ysTogglePass('loginPassword', this)" class="pass-btn">Göster</button>
+    <section id="authScreen" class="flex h-full w-full flex-col justify-center overflow-y-auto no-scrollbar px-4 py-5">
+      <div class="perspective-wrap w-full">
+        <div id="authCard3D" class="card-3d rounded-[28px] bg-white/95 backdrop-blur-md border border-emerald-200/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          <div class="text-center">
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-extrabold text-emerald-700 shadow-sm">
+              <span>Hoşgeldiniz 👋</span>
             </div>
-          </div>
-          <div id="loginError" class="error-msg hidden"></div>
-          <button type="submit" class="btn-primary">Giriş Yap →</button>
-        </form>
-
-        <form id="registerForm" onsubmit="ysHandleRegister(event)" class="hidden">
-          <div class="field">
-            <label for="regName" class="field-label">Adınız</label>
-            <input id="regName" type="text" required placeholder="Adınızı yazın" class="field-input" />
-          </div>
-          <div class="field">
-            <label for="regUsername" class="field-label">Kullanıcı Adınız</label>
-            <input id="regUsername" type="text" required placeholder="Örn: oyuncu_01" class="field-input" />
-          </div>
-          <div class="field">
-            <label for="regPassword" class="field-label">Şifre Oluşturun</label>
-            <div class="pass-box">
-              <input id="regPassword" type="password" required minlength="4" placeholder="En az 4 karakter" class="field-input" style="padding-right:62px;" />
-              <button type="button" onclick="ysTogglePass('regPassword', this)" class="pass-btn">Göster</button>
+            <div class="mt-2.5 flex items-center justify-center gap-2.5">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-xl text-white shadow-md shadow-emerald-600/25">
+                🔥
+              </div>
+              <h1 class="text-2xl font-black tracking-tight text-emerald-950">
+                Yakup<span class="text-emerald-600">Store</span>
+              </h1>
             </div>
+            <p class="mt-1 text-xs font-medium text-emerald-800/75">
+              3D Perspektif • Kalıcı Hafızalı &amp; Marka Korumalı Dijital Mağaza
+            </p>
           </div>
-          <div id="registerError" class="error-msg hidden"></div>
-          <button type="submit" class="btn-primary">Hesap Oluştur &amp; Kaydol →</button>
-        </form>
 
-        <div class="guest-wrap">
-          <button type="button" onclick="ysGuestLogin()" class="guest-btn">Standart Misafir Girişi ile Keşfet</button>
+          <!-- Yan Yana Giriş Yap ve Kaydol Sekmeleri -->
+          <div class="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl bg-emerald-50 p-1.5 border border-emerald-200/80">
+            <button
+              id="tabLoginBtn"
+              type="button"
+              onclick="ysSwitchAuth('login')"
+              class="flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold bg-emerald-600 text-white shadow-sm transition cursor-pointer"
+            >
+              Giriş Yap
+            </button>
+            <button
+              id="tabRegisterBtn"
+              type="button"
+              onclick="ysSwitchAuth('register')"
+              class="flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold text-emerald-800 hover:bg-white/70 transition cursor-pointer"
+            >
+              Kaydol
+            </button>
+          </div>
+
+          <!-- Hafızadaki Hesaplar -->
+          <div id="savedAccountsBox" class="hidden mt-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1.5">
+              Hafızadaki Hesaplar
+            </div>
+            <div id="savedAccountsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Giriş Formu -->
+          <form id="loginForm" onsubmit="ysHandleLogin(event)" class="mt-4 space-y-3">
+            <div>
+              <label for="loginUsername" class="block text-xs font-bold text-emerald-900 mb-1">
+                KULLANICI ADINIZ
+              </label>
+              <input
+                id="loginUsername"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="Örn: ahmet_yilmaz"
+                class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label for="loginPassword" class="block text-xs font-bold text-emerald-900 mb-1">
+                ŞİFRENİZ
+              </label>
+              <div class="relative">
+                <input
+                  id="loginPassword"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 pr-14 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
+                <button
+                  type="button"
+                  onclick="ysTogglePass('loginPassword', this)"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-700 hover:text-emerald-950 cursor-pointer"
+                >
+                  Göster
+                </button>
+              </div>
+            </div>
+
+            <p id="loginErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+            >
+              Giriş Yap →
+            </button>
+          </form>
+
+          <!-- Kaydol Formu -->
+          <form id="registerForm" onsubmit="ysHandleRegister(event)" class="hidden mt-4 space-y-3">
+            <div>
+              <label for="regName" class="block text-xs font-bold text-emerald-900 mb-1">
+                ADINIZ
+              </label>
+              <input
+                id="regName"
+                type="text"
+                required
+                placeholder="Adınızı yazın"
+                class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label for="regUsername" class="block text-xs font-bold text-emerald-900 mb-1">
+                KULLANICI ADINIZ
+              </label>
+              <input
+                id="regUsername"
+                type="text"
+                required
+                placeholder="Örn: oyuncu_01"
+                class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label for="regPassword" class="block text-xs font-bold text-emerald-900 mb-1">
+                ŞİFRE OLUŞTURUN
+              </label>
+              <div class="relative">
+                <input
+                  id="regPassword"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="En az 4 karakter"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 pr-14 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
+                <button
+                  type="button"
+                  onclick="ysTogglePass('regPassword', this)"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-700 hover:text-emerald-950 cursor-pointer"
+                >
+                  Göster
+                </button>
+              </div>
+            </div>
+
+            <p id="registerErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+            >
+              Hesap Oluştur &amp; Kaydol →
+            </button>
+          </form>
+
+          <!-- Misafir Girişi -->
+          <div class="mt-3.5 text-center">
+            <button
+              type="button"
+              onclick="ysEnterGuest()"
+              class="text-xs font-bold text-emerald-700 underline underline-offset-4 hover:text-emerald-950 transition cursor-pointer"
+            >
+              Standart Misafir Girişi ile Keşfet
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ANA UYGULAMA EKRANI -->
-    <main id="appScreen" class="main-screen hidden">
-      <header class="top-header">
-        <div class="top-brand-left">
-          <div class="brand-badge" style="width:34px;height:34px;font-size:16px;border-radius:11px;">🔥</div>
-          <div>
-            <div class="top-title">Yakup<span>Store</span></div>
-            <div class="top-sub">
-              <span class="status-dot"></span>
+    <main id="appScreen" class="hidden flex h-full w-full flex-col overflow-hidden">
+      <header class="flex shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-2.5 bg-emerald-950/75 backdrop-blur-md border-b border-emerald-400/20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-lg text-white shadow">
+            🔥
+          </div>
+          <div class="min-w-0">
+            <div class="text-base font-black tracking-tight text-white leading-none">
+              Yakup<span class="text-emerald-300">Store</span>
+            </div>
+            <div class="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-200/90">
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
               <span>Hafıza Aktif</span>
             </div>
           </div>
         </div>
 
-        <button type="button" onclick="ysSwitchTab('profile')" class="profile-pill">
-          <img id="headerAvatarImg" src="" alt="Profil" class="avatar-mini hidden" />
-          <span id="headerAvatarFallback" class="avatar-mini">U</span>
-          <span id="headerUsername" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@kullanici</span>
+        <button
+          type="button"
+          onclick="ysSwitchTab('profile')"
+          class="flex shrink-0 items-center gap-2 rounded-full bg-white/95 hover:bg-white px-2.5 py-1 text-xs font-extrabold text-emerald-950 shadow transition cursor-pointer"
+        >
+          <img
+            id="headerAvatarImg"
+            src=""
+            alt="Profil"
+            class="hidden h-6 w-6 rounded-full object-cover border border-emerald-500"
+          />
+          <span
+            id="headerAvatarFallback"
+            class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-black text-white"
+          >
+            U
+          </span>
+          <span id="headerUsernameText" class="max-w-[100px] truncate">@kullanici</span>
         </button>
       </header>
 
-      <div class="scroll-body">
-        <!-- 1. ANA SAYFA -->
-        <section id="tabHome">
-          <div class="surface-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="relative flex-1 overflow-y-auto no-scrollbar px-4 py-3.5">
+        <!-- 1. ANA SAYFA (4 KATEGORİ) -->
+        <section id="tabHome" class="space-y-3.5 pb-4">
+          <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 p-4 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
               <div>
-                <div style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;">Kategoriler</div>
-                <h2 style="margin:4px 0 0;font-size:18px;font-weight:900;color:#064e3b;">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">
+                  Kategoriler
+                </p>
+                <h2 class="text-lg font-black text-emerald-950 mt-0.5">
                   Ne arıyorsun, <span id="homeGreetingName">Dostum</span>?
                 </h2>
               </div>
-              <span class="welcome-pill">4 Bölüm</span>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-extrabold text-emerald-800">
+                4 Bölüm
+              </span>
             </div>
-            <p style="margin:6px 0 0;font-size:12px;color:#065f46;opacity:0.85;">
+            <p class="mt-1 text-xs text-emerald-800/75">
               Aşağıdaki 4 kategoriden birine dokunabilirsin.
             </p>
           </div>
 
-          <div class="cat-grid">
-            <button type="button" onclick="ysOpenCat('COİN KATEGORİSİ', '🪙')" class="cat-card">
-              <div class="cat-icon-box">🪙</div>
-              <div class="cat-name">Coin</div>
-              <div class="cat-note">Yakında sizlerle</div>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onclick="ysOpenCat('COİN KATEGORİSİ', '🪙')"
+              class="group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                🪙
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Coin</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
             </button>
-            <button type="button" onclick="ysOpenCat('PARA KATEGORİSİ', '💵')" class="cat-card">
-              <div class="cat-icon-box">💵</div>
-              <div class="cat-name">Para</div>
-              <div class="cat-note">Yakında sizlerle</div>
+
+            <button
+              type="button"
+              onclick="ysOpenCat('PARA KATEGORİSİ', '💵')"
+              class="group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                💵
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Para</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
             </button>
-            <button type="button" onclick="ysOpenCat('ARABA KATEGORİSİ', '🚗')" class="cat-card">
-              <div class="cat-icon-box">🚗</div>
-              <div class="cat-name">Araba</div>
-              <div class="cat-note">Yakında sizlerle</div>
+
+            <button
+              type="button"
+              onclick="ysOpenCat('ARABA KATEGORİSİ', '🚗')"
+              class="group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                🚗
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Araba</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
             </button>
-            <button type="button" onclick="ysOpenCat('HESAP KATEGORİSİ', '🎮')" class="cat-card">
-              <div class="cat-icon-box">🎮</div>
-              <div class="cat-name">Hesap</div>
-              <div class="cat-note">Yakında sizlerle</div>
+
+            <button
+              type="button"
+              onclick="ysOpenCat('HESAP KATEGORİSİ', '🎮')"
+              class="group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                🎮
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Hesap</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
             </button>
           </div>
         </section>
 
         <!-- 2. İLANLAR (BOŞ VİTRİN) -->
-        <section id="tabListings" class="empty-center hidden">
-          <div class="surface-card" style="text-align:center;width:100%;">
-            <div class="cat-icon-box" style="margin:0 auto 12px;">🔥</div>
-            <h2 style="margin:0;font-size:18px;font-weight:900;color:#064e3b;">Şu An Aktif İlan Yok</h2>
-            <p style="margin:6px 0 0;font-size:12px;color:#065f46;line-height:1.5;">
+        <section id="tabListings" class="hidden h-full flex flex-col justify-center pb-4">
+          <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 p-6 text-center shadow-xl">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">
+              🔥
+            </div>
+            <h2 class="mt-3 text-lg font-black text-emerald-950">Şu An Aktif İlan Yok</h2>
+            <p class="mt-1.5 text-xs text-emerald-800/75 leading-relaxed">
               Vitrin şu anda boş. İstersen kategorilere göz atabilir veya profilini düzenleyebilirsin.
             </p>
-            <button type="button" onclick="ysSwitchTab('home')" class="btn-primary">Kategorilere Dön</button>
+            <button
+              type="button"
+              onclick="ysSwitchTab('home')"
+              class="mt-4 inline-flex items-center justify-center rounded-2xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs font-extrabold text-white shadow transition cursor-pointer"
+            >
+              Kategorilere Dön
+            </button>
           </div>
         </section>
 
-        <!-- 3. PROFİL VE GÜVENLİK / PERFORMANS AYARLARI -->
-        <section id="tabProfile" class="hidden">
-          <!-- Profil Bilgileri Kartı -->
-          <div class="surface-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-              <h2 style="margin:0;font-size:16px;font-weight:900;color:#064e3b;">Profil Bilgileri</h2>
-              <span id="profileSavedBadge" class="welcome-pill">Kaydedildi</span>
+        <!-- 3. PROFİL EKRANI -->
+        <section id="tabProfile" class="hidden space-y-3.5 pb-4">
+          <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 p-4 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-base font-black text-emerald-950">Profil Bilgileri</h2>
+              <span id="profileSavedBadge" class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-700">
+                Kaydedildi
+              </span>
             </div>
 
-            <div class="photo-panel">
-              <img id="profilePreviewImg" src="" alt="Profil Fotoğrafı" class="avatar-large hidden" />
-              <div id="profilePreviewFallback" class="avatar-large">U</div>
-              <input id="profilePhotoInput" type="file" accept="image/*" onchange="ysHandlePhoto(event)" class="hidden" />
-              <div class="photo-btns">
-                <button type="button" onclick="ysVibrate(12); document.getElementById('profilePhotoInput').click()" class="btn-sm-green">📷 Fotoğraf Koy (Galeri / Dosya)</button>
-                <button id="removePhotoBtn" type="button" onclick="ysRemovePhoto()" class="btn-sm-red hidden">Kaldır</button>
+            <div class="flex flex-col items-center rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+              <div class="relative">
+                <img
+                  id="profilePreviewImg"
+                  src=""
+                  alt="Profil Fotoğrafı"
+                  class="hidden h-24 w-24 rounded-full object-cover border-4 border-emerald-500 shadow-md"
+                />
+                <div
+                  id="profilePreviewFallback"
+                  class="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-3xl font-black text-white border-4 border-emerald-200 shadow-md"
+                >
+                  U
+                </div>
               </div>
-              <p style="margin:8px 0 0;font-size:11px;color:#065f46;opacity:0.8;">
-                Galeriden veya dosyalardan fotoğraf seçebilirsin.
+
+              <input
+                id="profilePhotoInput"
+                type="file"
+                accept="image/*"
+                onchange="ysHandlePhoto(event)"
+                class="hidden"
+              />
+
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onclick="ysVibrate(12); document.getElementById('profilePhotoInput').click()"
+                  class="rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] px-3.5 py-2 text-xs font-extrabold text-white shadow transition cursor-pointer"
+                >
+                  📷 Fotoğraf Koy (Galeri / Dosya)
+                </button>
+                <button
+                  id="removePhotoBtn"
+                  type="button"
+                  onclick="ysRemovePhoto()"
+                  class="hidden rounded-xl bg-white hover:bg-red-50 border border-emerald-200 px-3 py-2 text-xs font-bold text-red-600 transition cursor-pointer"
+                >
+                  Kaldır
+                </button>
+              </div>
+              <p class="mt-1.5 text-[11px] text-emerald-800/70">
+                Galeriden veya dosyalardan görsel seçebilirsin.
               </p>
             </div>
 
-            <form id="profileForm" onsubmit="ysSaveProfile(event)">
-              <div class="field">
-                <label for="profileNameInput" class="field-label">Adınız</label>
-                <input id="profileNameInput" type="text" required placeholder="Adınız" class="field-input" />
+            <form id="profileForm" onsubmit="ysSaveProfile(event)" class="mt-4 space-y-3">
+              <div>
+                <label for="profileNameInput" class="block text-xs font-bold text-emerald-900 mb-1">
+                  Adınız
+                </label>
+                <input
+                  id="profileNameInput"
+                  type="text"
+                  required
+                  placeholder="Adınız"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
               </div>
-              <div class="field">
-                <label for="profileUsernameInput" class="field-label">Kullanıcı Adınız</label>
-                <input id="profileUsernameInput" type="text" required placeholder="Kullanıcı adınız" class="field-input" />
+
+              <div>
+                <label for="profileUsernameInput" class="block text-xs font-bold text-emerald-900 mb-1">
+                  Kullanıcı Adınız
+                </label>
+                <input
+                  id="profileUsernameInput"
+                  type="text"
+                  required
+                  placeholder="Kullanıcı adınız"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
               </div>
-              <div id="profileError" class="error-msg hidden"></div>
-              <button type="submit" class="btn-primary">Profili Kaydet</button>
+
+              <p id="profileErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+
+              <button
+                type="submit"
+                class="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-extrabold text-white shadow-md shadow-emerald-600/25 transition cursor-pointer"
+              >
+                Profili Kaydet
+              </button>
             </form>
           </div>
 
           <!-- Şifre Güncelleme Kartı -->
-          <div id="passwordCard" class="surface-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">Şifre Güncelleme</h3>
-              <span class="welcome-pill" style="font-size:11px;">Güvenlik</span>
+          <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 p-4 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm font-black text-emerald-950">Şifre Güncelleme</h3>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700">
+                GÜVENLİK
+              </span>
             </div>
-            <p id="guestPassNote" class="hidden" style="margin:8px 0 0;font-size:12px;color:#065f46;line-height:1.4;">
+            <p id="guestPassNote" class="hidden text-xs text-emerald-800/75 leading-relaxed">
               Misafir hesabında şifre bulunmaz. Kendi hesabını oluşturmak için çıkış yapıp Kaydol sekmesini kullanabilirsin.
             </p>
-            <form id="passwordForm" onsubmit="ysChangePassword(event)">
-              <div class="field">
-                <label for="oldPassInput" class="field-label">Mevcut Şifreniz</label>
-                <input id="oldPassInput" type="password" required placeholder="••••••••" class="field-input" />
+            <form id="passwordForm" onsubmit="ysChangePassword(event)" class="space-y-3">
+              <div>
+                <label for="oldPassInput" class="block text-xs font-bold text-emerald-900 mb-1">
+                  MEVCUT ŞİFRENİZ
+                </label>
+                <input
+                  id="oldPassInput"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
               </div>
-              <div class="field">
-                <label for="newPassInput" class="field-label">Yeni Şifre (En Az 4 Karakter)</label>
-                <div class="pass-box">
-                  <input id="newPassInput" type="password" required minlength="4" placeholder="Yeni şifreniz" class="field-input" style="padding-right:62px;" />
-                  <button type="button" onclick="ysTogglePass('newPassInput', this)" class="pass-btn">Göster</button>
+              <div>
+                <label for="newPassInput" class="block text-xs font-bold text-emerald-900 mb-1">
+                  YENİ ŞİFRE (EN AZ 4 KARAKTER)
+                </label>
+                <div class="relative">
+                  <input
+                    id="newPassInput"
+                    type="password"
+                    required
+                    minlength="4"
+                    placeholder="Yeni şifreniz"
+                    class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 pr-14 text-sm font-medium text-emerald-950 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                  />
+                  <button
+                    type="button"
+                    onclick="ysTogglePass('newPassInput', this)"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-700 hover:text-emerald-950 cursor-pointer"
+                  >
+                    Göster
+                  </button>
                 </div>
               </div>
-              <div id="passError" class="error-msg hidden"></div>
-              <button type="submit" class="btn-primary">Şifreyi Güncelle</button>
+              <p id="passErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+              <button
+                type="submit"
+                class="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-2.5 text-xs font-extrabold text-white shadow transition cursor-pointer"
+              >
+                Şifreyi Güncelle
+              </button>
             </form>
           </div>
 
-          <!-- Görünüm & Performans Ayarları Kartı -->
-          <div class="surface-card">
-            <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">Görünüm &amp; Cihaz Ayarları</h3>
+          <!-- Görünüm, Performans & Hesap İşlemleri Kartı -->
+          <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 p-4 shadow-xl space-y-2.5">
+            <h3 class="text-sm font-black text-emerald-950 mb-1">Görünüm &amp; Hesap Ayarları</h3>
 
-            <div class="setting-row">
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2.5">
               <div>
-                <div style="font-size:13px;font-weight:800;color:#064e3b;">Performans Modu</div>
-                <div style="font-size:11px;color:#065f46;opacity:0.8;">Pili korumak için hareketli alevleri hafifletir</div>
+                <div class="text-xs font-extrabold text-emerald-950">Performans Modu</div>
+                <div class="text-[11px] text-emerald-800/75">Alev animasyonunu hafifletir</div>
               </div>
-              <button id="perfToggleBtn" type="button" onclick="ysTogglePerfMode()" class="switch-btn" aria-label="Performans Modu">
-                <span class="switch-knob"></span>
+              <button
+                id="perfToggleBtn"
+                type="button"
+                onclick="ysTogglePerf()"
+                class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 text-xs font-extrabold text-emerald-800 transition cursor-pointer"
+              >
+                Kapalı
               </button>
             </div>
 
-            <div class="setting-row">
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2.5">
               <div>
-                <div style="font-size:13px;font-weight:800;color:#064e3b;">Dokunsal Titreşim</div>
-                <div style="font-size:11px;color:#065f46;opacity:0.8;">Tuşlara dokunulduğunda hafif titreşim verir</div>
+                <div class="text-xs font-extrabold text-emerald-950">Dokunsal Titreşim</div>
+                <div class="text-[11px] text-emerald-800/75">Tuşlara basıldığında titreşim verir</div>
               </div>
-              <button id="hapticToggleBtn" type="button" onclick="ysToggleHaptic()" class="switch-btn on" aria-label="Dokunsal Titreşim">
-                <span class="switch-knob"></span>
+              <button
+                id="hapticToggleBtn"
+                type="button"
+                onclick="ysToggleHaptic()"
+                class="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
+              >
+                Açık
               </button>
             </div>
 
-            <button type="button" onclick="ysConfirmLogout()" class="btn-secondary">Çıkış Yap</button>
-            <button type="button" onclick="ysConfirmClearAll()" class="btn-outline-danger">Kayıtlı Tüm Hesapları Hafızadan Sil</button>
+            <button
+              type="button"
+              onclick="ysConfirmLogout()"
+              class="w-full rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-900 transition cursor-pointer"
+            >
+              Çıkış Yap
+            </button>
+
+            <button
+              type="button"
+              onclick="ysConfirmClearAccounts()"
+              class="w-full rounded-2xl bg-red-50 hover:bg-red-100 border border-red-200 py-2.5 text-xs font-extrabold text-red-700 transition cursor-pointer"
+            >
+              Kayıtlı Tüm Hesapları Hafızadan Sil
+            </button>
           </div>
         </section>
       </div>
 
-      <nav class="bottom-bar">
-        <button id="navBtnHome" type="button" onclick="ysSwitchTab('home')" class="nav-item active">Ana Sayfa</button>
-        <button id="navBtnListings" type="button" onclick="ysSwitchTab('listings')" class="nav-item">İlanlar</button>
-        <button id="navBtnProfile" type="button" onclick="ysSwitchTab('profile')" class="nav-item">Profil</button>
+      <nav class="grid shrink-0 grid-cols-3 gap-1.5 px-3 py-2 bg-emerald-950/85 backdrop-blur-md border-t border-emerald-400/20">
+        <button
+          id="navBtnHome"
+          type="button"
+          onclick="ysSwitchTab('home')"
+          class="flex flex-col items-center justify-center rounded-2xl py-2 text-xs font-extrabold bg-emerald-500 text-white shadow transition cursor-pointer"
+        >
+          <span>Ana Sayfa</span>
+        </button>
+        <button
+          id="navBtnListings"
+          type="button"
+          onclick="ysSwitchTab('listings')"
+          class="flex flex-col items-center justify-center rounded-2xl py-2 text-xs font-extrabold text-emerald-100 hover:bg-white/10 transition cursor-pointer"
+        >
+          <span>İlanlar</span>
+        </button>
+        <button
+          id="navBtnProfile"
+          type="button"
+          onclick="ysSwitchTab('profile')"
+          class="flex flex-col items-center justify-center rounded-2xl py-2 text-xs font-extrabold text-emerald-100 hover:bg-white/10 transition cursor-pointer"
+        >
+          <span>Profil</span>
+        </button>
       </nav>
     </main>
   </div>
 
   <script>
-    var ysMemStore = null;
+    var YS_KEY = "yakupstore_classic_v8";
+    var ysMem = null;
     var ysToastTimer = null;
 
-    var ysState = {
-      banned: false,
+    var YS_DEFAULT = {
+      bannedForYakupStore: false,
       currentUserId: null,
       activeTab: "home",
       perfMode: false,
       haptic: true,
       users: [
-        { id: "guest_user", name: "Misafir Üye", username: "misafir_uye", password: "", photoDataUrl: "" }
+        {
+          id: "guest_user",
+          name: "Misafir Üye",
+          username: "misafir_uye",
+          password: "",
+          photoDataUrl: ""
+        }
       ]
     };
+
+    function ysClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function ysGetRaw() {
+      try { return localStorage.getItem(YS_KEY); } catch (e) { return ysMem; }
+    }
+
+    function ysSetRaw(v) {
+      ysMem = v;
+      try { localStorage.setItem(YS_KEY, v); } catch (e) {}
+    }
+
+    function ysLoadState() {
+      try {
+        var raw = ysGetRaw();
+        if (!raw) return ysClone(YS_DEFAULT);
+        var p = JSON.parse(raw);
+        var base = ysClone(YS_DEFAULT);
+        return {
+          bannedForYakupStore: Boolean(p && p.bannedForYakupStore),
+          currentUserId: (p && p.currentUserId) || null,
+          activeTab: (p && p.activeTab) || "home",
+          perfMode: Boolean(p && p.perfMode),
+          haptic: (p && p.haptic === undefined) ? true : Boolean(p && p.haptic),
+          users: (p && Array.isArray(p.users) && p.users.length) ? p.users : base.users
+        };
+      } catch (e) {
+        return ysClone(YS_DEFAULT);
+      }
+    }
+
+    var ysState = ysLoadState();
+
+    function ysSaveState() {
+      try {
+        ysSetRaw(JSON.stringify(ysState));
+      } catch (e) {
+        var u = ysCurrentUser();
+        if (u && u.photoDataUrl) {
+          u.photoDataUrl = "";
+          try { ysSetRaw(JSON.stringify(ysState)); } catch (e2) {}
+        }
+      }
+    }
 
     function ysVibrate(ms) {
       try {
@@ -998,59 +860,44 @@
       } catch (e) {}
     }
 
-    function ysShowToast(msg) {
+    function ysToast(msg) {
       try {
-        var box = document.getElementById("ysToast");
+        var el = document.getElementById("ysToast");
         var txt = document.getElementById("ysToastText");
-        if (!box || !txt) return;
+        if (!el || !txt) return;
         txt.textContent = msg;
-        box.classList.add("show");
+        el.classList.add("show");
         if (ysToastTimer) clearTimeout(ysToastTimer);
         ysToastTimer = setTimeout(function () {
-          box.classList.remove("show");
-        }, 2400);
+          el.classList.remove("show");
+        }, 2300);
       } catch (e) {}
     }
 
-    function ysSafeGet(key) {
-      try { return window.localStorage.getItem(key); } catch (e) { return ysMemStore; }
+    function ysForbidden(val) {
+      if (!val) return false;
+      var s = String(val).toLowerCase().replace(/[^a-z0-9ğüşöçı]/g, "");
+      return s.indexOf("yakupstore") !== -1;
     }
 
-    function ysSafeSet(key, val) {
-      ysMemStore = val;
-      try { window.localStorage.setItem(key, val); } catch (e) {}
+    function ysLock() {
+      ysVibrate(45);
+      ysState.bannedForYakupStore = true;
+      ysState.currentUserId = null;
+      ysSaveState();
+      document.getElementById("securityLockScreen").classList.remove("hidden");
     }
 
-    function ysSave() {
-      try {
-        ysSafeSet("yakupstore_v7", JSON.stringify(ysState));
-      } catch (e) {
-        var u = ysCurrentUser();
-        if (u && u.photoDataUrl) {
-          u.photoDataUrl = "";
-          try { ysSafeSet("yakupstore_v7", JSON.stringify(ysState)); } catch (e2) {}
-        }
-      }
+    function ysResetLock() {
+      ysVibrate(14);
+      ysState.bannedForYakupStore = false;
+      ysSaveState();
+      document.getElementById("securityLockScreen").classList.add("hidden");
+      ["loginUsername", "regName", "regUsername", "profileNameInput", "profileUsernameInput"].forEach(function (id) {
+        var inp = document.getElementById(id);
+        if (inp) inp.value = "";
+      });
     }
-
-    (function () {
-      try {
-        var raw = ysSafeGet("yakupstore_v7") || ysSafeGet("yakupstore_v6");
-        if (raw) {
-          var p = JSON.parse(raw);
-          if (p && typeof p === "object") {
-            ysState.banned = Boolean(p.banned);
-            ysState.currentUserId = p.currentUserId || null;
-            ysState.activeTab = p.activeTab || "home";
-            ysState.perfMode = Boolean(p.perfMode);
-            ysState.haptic = p.haptic === undefined ? true : Boolean(p.haptic);
-            if (Array.isArray(p.users) && p.users.length) {
-              ysState.users = p.users;
-            }
-          }
-        }
-      } catch (e) {}
-    })();
 
     function ysCurrentUser() {
       if (!ysState.currentUserId) return null;
@@ -1060,59 +907,54 @@
       return null;
     }
 
-    function ysCleanUname(v) {
-      return String(v || "").trim().replace(/^@+/, "").replace(/\s+/g, "_");
+    function ysCleanUname(raw) {
+      return String(raw || "").trim().replace(/^@+/, "").replace(/\s+/g, "_");
     }
 
-    function ysForbidden(v) {
-      if (!v) return false;
-      var s = String(v).toLowerCase().replace(/[^a-z0-9ğüşöçı]/g, "");
-      return s.indexOf("yakupstore") !== -1;
+    function ysBuildFlames() {
+      var stage = document.getElementById("flameStage");
+      if (!stage || stage.dataset.built === "1") return;
+      stage.dataset.built = "1";
+      var count = 26;
+      for (var i = 0; i < count; i++) {
+        var el = document.createElement("div");
+        var isWhite = i % 3 === 0;
+        var leftPct = Math.round((i / (count - 1)) * 94 + (Math.random() * 4 - 2));
+        var widthPx = isWhite ? 22 + Math.round(Math.random() * 24) : 30 + Math.round(Math.random() * 38);
+        var heightPx = isWhite ? 68 + Math.round(Math.random() * 58) : 92 + Math.round(Math.random() * 82);
+        el.className = "flame-tongue " + (isWhite ? "flame-white" : "flame-green");
+        el.style.left = leftPct + "%";
+        el.style.width = widthPx + "px";
+        el.style.height = heightPx + "px";
+        el.style.setProperty("--dur", (3.1 + Math.random() * 2.8).toFixed(2) + "s");
+        el.style.setProperty("--delay", (-Math.random() * 4.5).toFixed(2) + "s");
+        el.style.setProperty("--sway", (Math.random() * 34 - 17).toFixed(0) + "px");
+        el.style.setProperty("--tilt", (Math.random() * 14 - 7).toFixed(0) + "deg");
+        el.style.setProperty("--peak-opacity", (0.7 + Math.random() * 0.24).toFixed(2));
+        stage.appendChild(el);
+      }
     }
 
-    function ysLock() {
-      ysVibrate(45);
-      ysState.banned = true;
-      ysState.currentUserId = null;
-      ysSave();
-      var el = document.getElementById("securityLockScreen");
-      if (el) el.classList.remove("hidden");
-    }
-
-    function ysResetLock() {
-      ysVibrate(15);
-      ysState.banned = false;
-      ysSave();
-      var el = document.getElementById("securityLockScreen");
-      if (el) el.classList.add("hidden");
-      ["loginUsername", "regName", "regUsername", "profileNameInput", "profileUsernameInput"].forEach(function (id) {
-        var inp = document.getElementById(id);
-        if (inp) inp.value = "";
-      });
-    }
-
-    function ysSwitchAuth(mode) {
+    function ysSwitchAuth(tab) {
       ysVibrate(10);
-      var lBtn = document.getElementById("tabLoginBtn");
-      var rBtn = document.getElementById("tabRegisterBtn");
-      var lForm = document.getElementById("loginForm");
-      var rForm = document.getElementById("registerForm");
-      var lErr = document.getElementById("loginError");
-      var rErr = document.getElementById("registerError");
+      var loginBtn = document.getElementById("tabLoginBtn");
+      var regBtn = document.getElementById("tabRegisterBtn");
+      var loginForm = document.getElementById("loginForm");
+      var regForm = document.getElementById("registerForm");
 
-      if (lErr) lErr.classList.add("hidden");
-      if (rErr) rErr.classList.add("hidden");
+      document.getElementById("loginErrorMsg").classList.add("hidden");
+      document.getElementById("registerErrorMsg").classList.add("hidden");
 
-      if (mode === "register") {
-        if (rBtn) rBtn.classList.add("active");
-        if (lBtn) lBtn.classList.remove("active");
-        if (rForm) rForm.classList.remove("hidden");
-        if (lForm) lForm.classList.add("hidden");
+      if (tab === "login") {
+        loginBtn.className = "flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold bg-emerald-600 text-white shadow-sm transition cursor-pointer";
+        regBtn.className = "flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold text-emerald-800 hover:bg-white/70 transition cursor-pointer";
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
       } else {
-        if (lBtn) lBtn.classList.add("active");
-        if (rBtn) rBtn.classList.remove("active");
-        if (lForm) lForm.classList.remove("hidden");
-        if (rForm) rForm.classList.add("hidden");
+        regBtn.className = "flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold bg-emerald-600 text-white shadow-sm transition cursor-pointer";
+        loginBtn.className = "flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold text-emerald-800 hover:bg-white/70 transition cursor-pointer";
+        regForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
       }
     }
 
@@ -1129,156 +971,226 @@
       }
     }
 
+    function ysRenderSaved() {
+      var box = document.getElementById("savedAccountsBox");
+      var list = document.getElementById("savedAccountsList");
+      var accounts = ysState.users.filter(function (u) { return u.id !== "guest_user"; });
+
+      if (!accounts.length) {
+        box.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      list.innerHTML = "";
+      accounts.forEach(function (acc) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rounded-full bg-white hover:bg-emerald-100 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-900 transition cursor-pointer";
+        btn.textContent = "@" + acc.username;
+        btn.onclick = function () {
+          ysVibrate(10);
+          ysSwitchAuth("login");
+          document.getElementById("loginUsername").value = acc.username;
+          document.getElementById("loginPassword").focus();
+        };
+        list.appendChild(btn);
+      });
+    }
+
     function ysHandleLogin(e) {
       if (e && e.preventDefault) e.preventDefault();
-      var rawU = document.getElementById("loginUsername").value;
-      var pass = document.getElementById("loginPassword").value;
-      var err = document.getElementById("loginError");
+      var rawUser = document.getElementById("loginUsername").value;
+      var password = document.getElementById("loginPassword").value;
+      var errEl = document.getElementById("loginErrorMsg");
 
-      if (ysForbidden(rawU)) { ysLock(); return; }
+      if (ysForbidden(rawUser)) { ysLock(); return; }
 
-      var uname = ysCleanUname(rawU).toLowerCase();
+      var username = ysCleanUname(rawUser).toLowerCase();
       var found = null;
       for (var i = 0; i < ysState.users.length; i++) {
-        if (ysState.users[i].id !== "guest_user" && ysState.users[i].username.toLowerCase() === uname) {
+        if (ysState.users[i].username.toLowerCase() === username && ysState.users[i].id !== "guest_user") {
           found = ysState.users[i];
           break;
         }
       }
 
       if (!found) {
-        ysVibrate(30);
-        err.textContent = "Bu kullanıcı adı bulunamadı. Kaydol sekmesinden hesap oluşturabilirsin.";
-        err.classList.remove("hidden");
+        ysVibrate(25);
+        errEl.textContent = "Bu kullanıcı adı bulunamadı. Kaydol sekmesinden hesap oluşturabilirsin.";
+        errEl.classList.remove("hidden");
         return;
       }
-      if (found.password !== pass) {
-        ysVibrate(30);
-        err.textContent = "Şifre hatalı. Lütfen tekrar dene.";
-        err.classList.remove("hidden");
+
+      if (found.password !== password) {
+        ysVibrate(25);
+        errEl.textContent = "Şifre hatalı. Lütfen tekrar dene.";
+        errEl.classList.remove("hidden");
         return;
       }
 
       ysVibrate(18);
-      err.classList.add("hidden");
+      errEl.classList.add("hidden");
       ysState.currentUserId = found.id;
-      ysSave();
+      ysSaveState();
       ysRender();
-      ysShowToast("Hoş geldin, " + found.name + "!");
+      ysToast("Hoş geldin, " + found.name + "!");
     }
 
     function ysHandleRegister(e) {
       if (e && e.preventDefault) e.preventDefault();
-      var name = document.getElementById("regName").value.trim();
-      var rawU = document.getElementById("regUsername").value;
-      var pass = document.getElementById("regPassword").value;
-      var err = document.getElementById("registerError");
+      var rawName = document.getElementById("regName").value.trim();
+      var rawUsername = document.getElementById("regUsername").value;
+      var password = document.getElementById("regPassword").value;
+      var errEl = document.getElementById("registerErrorMsg");
 
-      if (ysForbidden(name) || ysForbidden(rawU)) { ysLock(); return; }
+      if (ysForbidden(rawName) || ysForbidden(rawUsername)) { ysLock(); return; }
 
-      var uname = ysCleanUname(rawU);
-      if (!name || !uname) {
-        ysVibrate(30);
-        err.textContent = "Lütfen adınızı ve kullanıcı adınızı eksiksiz girin.";
-        err.classList.remove("hidden");
+      var username = ysCleanUname(rawUsername);
+      if (!rawName || !username) {
+        ysVibrate(25);
+        errEl.textContent = "Lütfen adınızı ve kullanıcı adınızı eksiksiz girin.";
+        errEl.classList.remove("hidden");
         return;
       }
 
+      var exists = false;
       for (var i = 0; i < ysState.users.length; i++) {
-        if (ysState.users[i].username.toLowerCase() === uname.toLowerCase()) {
-          ysVibrate(30);
-          err.textContent = "Bu kullanıcı adı zaten kayıtlı. Başka bir kullanıcı adı seçin.";
-          err.classList.remove("hidden");
-          return;
+        if (ysState.users[i].username.toLowerCase() === username.toLowerCase()) {
+          exists = true;
+          break;
         }
       }
 
+      if (exists) {
+        ysVibrate(25);
+        errEl.textContent = "Bu kullanıcı adı zaten kayıtlı. Başka bir kullanıcı adı seçin.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
       ysVibrate(20);
-      var created = { id: "u_" + Date.now(), name: name, username: uname, password: pass, photoDataUrl: "" };
-      ysState.users.push(created);
-      ysState.currentUserId = created.id;
-      ysSave();
-      err.classList.add("hidden");
+      var newUser = {
+        id: "user_" + Date.now(),
+        name: rawName,
+        username: username,
+        password: password,
+        photoDataUrl: ""
+      };
+
+      ysState.users.push(newUser);
+      ysState.currentUserId = newUser.id;
+      ysSaveState();
+      errEl.classList.add("hidden");
       ysRender();
-      ysShowToast("Hesabın oluşturuldu! Hoş geldin " + name);
+      ysToast("Hesabın oluşturuldu! Hoş geldin " + rawName);
     }
 
-    function ysGuestLogin() {
+    function ysEnterGuest() {
       ysVibrate(15);
       ysState.currentUserId = "guest_user";
-      ysSave();
+      ysSaveState();
       ysRender();
-      ysShowToast("Misafir olarak giriş yapıldı");
+      ysToast("Misafir girişi aktif");
     }
 
-    function ysOpenConfirm(title, desc, onConfirm) {
+    function ysOpenConfirm(title, desc, fn) {
       ysVibrate(14);
       document.getElementById("confirmTitle").textContent = title;
       document.getElementById("confirmDesc").textContent = desc;
-      var btn = document.getElementById("confirmActionBtn");
-      btn.onclick = function () {
+      document.getElementById("confirmActionBtn").onclick = function () {
         ysCloseConfirm();
-        onConfirm();
+        fn();
       };
       document.getElementById("confirmModal").classList.remove("hidden");
     }
 
     function ysCloseConfirm() {
+      ysVibrate(8);
       document.getElementById("confirmModal").classList.add("hidden");
     }
 
     function ysConfirmLogout() {
       ysOpenConfirm(
         "Çıkış Yapılsın mı?",
-        "Hesabınız hafızada kalacak, giriş ekranına döneceksiniz.",
+        "Hesabınız hafızada kalır, giriş ekranına dönersiniz.",
         function () {
           ysVibrate(15);
           ysState.currentUserId = null;
-          ysSave();
+          ysSaveState();
           var pw = document.getElementById("loginPassword");
           if (pw) pw.value = "";
           ysRender();
-          ysShowToast("Çıkış yapıldı");
+          ysToast("Çıkış yapıldı");
         }
       );
     }
 
-    function ysConfirmClearAll() {
+    function ysConfirmClearAccounts() {
       ysOpenConfirm(
         "Tüm Hesaplar Silinsin mi?",
-        "Cihaz hafızasındaki kayıtlı tüm kullanıcı hesapları kalıcı olarak temizlenecek.",
+        "Hafızadaki tüm kayıtlı kullanıcı hesapları kalıcı olarak silinecek.",
         function () {
           ysVibrate(30);
           ysState.users = [
-            { id: "guest_user", name: "Misafir Üye", username: "misafir_uye", password: "", photoDataUrl: "" }
+            {
+              id: "guest_user",
+              name: "Misafir Üye",
+              username: "misafir_uye",
+              password: "",
+              photoDataUrl: ""
+            }
           ];
           ysState.currentUserId = null;
           ysState.activeTab = "home";
-          ysSave();
+          ysSaveState();
           ysRender();
-          ysShowToast("Kayıtlı tüm hesaplar temizlendi");
+          ysToast("Kayıtlı hesaplar temizlendi");
         }
       );
     }
 
-    function ysSwitchTab(tab) {
+    function ysSwitchTab(tabName) {
       ysVibrate(10);
-      ysState.activeTab = tab;
-      ysSave();
+      ysState.activeTab = tabName;
+      ysSaveState();
 
-      document.getElementById("tabHome").classList.toggle("hidden", tab !== "home");
-      document.getElementById("tabListings").classList.toggle("hidden", tab !== "listings");
-      document.getElementById("tabProfile").classList.toggle("hidden", tab !== "profile");
+      var homeSec = document.getElementById("tabHome");
+      var listSec = document.getElementById("tabListings");
+      var profSec = document.getElementById("tabProfile");
 
-      document.getElementById("navBtnHome").classList.toggle("active", tab === "home");
-      document.getElementById("navBtnListings").classList.toggle("active", tab === "listings");
-      document.getElementById("navBtnProfile").classList.toggle("active", tab === "profile");
+      var btnHome = document.getElementById("navBtnHome");
+      var btnList = document.getElementById("navBtnListings");
+      var btnProf = document.getElementById("navBtnProfile");
+
+      var activeCls = "flex flex-col items-center justify-center rounded-2xl py-2 text-xs font-extrabold bg-emerald-500 text-white shadow transition cursor-pointer";
+      var idleCls = "flex flex-col items-center justify-center rounded-2xl py-2 text-xs font-extrabold text-emerald-100 hover:bg-white/10 transition cursor-pointer";
+
+      homeSec.classList.add("hidden");
+      listSec.classList.add("hidden");
+      profSec.classList.add("hidden");
+
+      btnHome.className = idleCls;
+      btnList.className = idleCls;
+      btnProf.className = idleCls;
+
+      if (tabName === "listings") {
+        listSec.classList.remove("hidden");
+        btnList.className = activeCls;
+      } else if (tabName === "profile") {
+        profSec.classList.remove("hidden");
+        btnProf.className = activeCls;
+      } else {
+        homeSec.classList.remove("hidden");
+        btnHome.className = activeCls;
+      }
     }
 
-    function ysOpenCat(badge, sym) {
+    function ysOpenCat(badge, icon) {
       ysVibrate(14);
-      document.getElementById("modalBadge").textContent = badge;
-      document.getElementById("modalSymbol").textContent = sym;
+      document.getElementById("modalCategoryBadge").textContent = badge;
+      document.getElementById("modalCategoryIcon").textContent = icon;
       document.getElementById("comingSoonModal").classList.remove("hidden");
     }
 
@@ -1289,235 +1201,223 @@
 
     function ysHandlePhoto(e) {
       var file = e.target.files && e.target.files[0];
-      var u = ysCurrentUser();
-      if (!file || !u) return;
+      var user = ysCurrentUser();
+      if (!file || !user) return;
       var reader = new FileReader();
       reader.onload = function () {
-        u.photoDataUrl = String(reader.result || "");
-        ysSave();
+        user.photoDataUrl = String(reader.result || "");
+        ysSaveState();
         ysRender();
         ysVibrate(15);
-        ysShowToast("Profil fotoğrafı güncellendi");
+        ysToast("Profil fotoğrafı güncellendi");
       };
       reader.readAsDataURL(file);
       e.target.value = "";
     }
 
     function ysRemovePhoto() {
-      var u = ysCurrentUser();
-      if (!u) return;
-      u.photoDataUrl = "";
-      ysSave();
+      var user = ysCurrentUser();
+      if (!user) return;
+      user.photoDataUrl = "";
+      ysSaveState();
       ysRender();
       ysVibrate(12);
-      ysShowToast("Profil fotoğrafı kaldırıldı");
+      ysToast("Profil fotoğrafı kaldırıldı");
     }
 
     function ysSaveProfile(e) {
       if (e && e.preventDefault) e.preventDefault();
-      var u = ysCurrentUser();
-      if (!u) return;
-      var name = document.getElementById("profileNameInput").value.trim();
-      var rawU = document.getElementById("profileUsernameInput").value;
-      var err = document.getElementById("profileError");
+      var user = ysCurrentUser();
+      if (!user) return;
 
-      if (ysForbidden(name) || ysForbidden(rawU)) { ysLock(); return; }
+      var newName = document.getElementById("profileNameInput").value.trim();
+      var rawUsername = document.getElementById("profileUsernameInput").value;
+      var errEl = document.getElementById("profileErrorMsg");
 
-      var uname = ysCleanUname(rawU);
-      if (!name || !uname) {
-        ysVibrate(30);
-        err.textContent = "Ad ve kullanıcı adı boş bırakılamaz.";
-        err.classList.remove("hidden");
+      if (ysForbidden(newName) || ysForbidden(rawUsername)) { ysLock(); return; }
+
+      var newUsername = ysCleanUname(rawUsername);
+      if (!newName || !newUsername) {
+        ysVibrate(25);
+        errEl.textContent = "Ad ve kullanıcı adı boş bırakılamaz.";
+        errEl.classList.remove("hidden");
         return;
       }
 
+      var taken = false;
       for (var i = 0; i < ysState.users.length; i++) {
-        if (ysState.users[i].id !== u.id && ysState.users[i].username.toLowerCase() === uname.toLowerCase()) {
-          ysVibrate(30);
-          err.textContent = "Bu kullanıcı adı başka bir hesapta kullanılıyor.";
-          err.classList.remove("hidden");
-          return;
+        if (ysState.users[i].id !== user.id && ysState.users[i].username.toLowerCase() === newUsername.toLowerCase()) {
+          taken = true;
+          break;
         }
       }
 
-      err.classList.add("hidden");
-      u.name = name;
-      u.username = uname;
-      ysSave();
+      if (taken) {
+        ysVibrate(25);
+        errEl.textContent = "Bu kullanıcı adı başka bir hesapta kullanılıyor.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      user.name = newName;
+      user.username = newUsername;
+      ysSaveState();
       document.getElementById("profileSavedBadge").textContent = "Kaydedildi ✓";
       ysRender();
       ysVibrate(18);
-      ysShowToast("Profil bilgileri kaydedildi ✓");
+      ysToast("Profil bilgileri kaydedildi ✓");
     }
 
     function ysChangePassword(e) {
       if (e && e.preventDefault) e.preventDefault();
-      var u = ysCurrentUser();
-      if (!u || u.id === "guest_user") return;
+      var user = ysCurrentUser();
+      if (!user || user.id === "guest_user") return;
 
       var oldPass = document.getElementById("oldPassInput").value;
       var newPass = document.getElementById("newPassInput").value;
-      var err = document.getElementById("passError");
+      var errEl = document.getElementById("passErrorMsg");
 
-      if (u.password !== oldPass) {
-        ysVibrate(30);
-        err.textContent = "Mevcut şifreniz yanlış.";
-        err.classList.remove("hidden");
+      if (user.password !== oldPass) {
+        ysVibrate(25);
+        errEl.textContent = "Mevcut şifreniz yanlış.";
+        errEl.classList.remove("hidden");
         return;
       }
 
       if (!newPass || newPass.length < 4) {
-        ysVibrate(30);
-        err.textContent = "Yeni şifre en az 4 karakter olmalıdır.";
-        err.classList.remove("hidden");
+        ysVibrate(25);
+        errEl.textContent = "Yeni şifre en az 4 karakter olmalıdır.";
+        errEl.classList.remove("hidden");
         return;
       }
 
-      err.classList.add("hidden");
-      u.password = newPass;
-      ysSave();
+      errEl.classList.add("hidden");
+      user.password = newPass;
+      ysSaveState();
       document.getElementById("oldPassInput").value = "";
       document.getElementById("newPassInput").value = "";
       ysVibrate(20);
-      ysShowToast("Şifreniz başarıyla güncellendi ✓");
+      ysToast("Şifreniz güncellendi ✓");
     }
 
-    function ysTogglePerfMode() {
+    function ysTogglePerf() {
       ysState.perfMode = !ysState.perfMode;
-      ysSave();
-      ysApplySettings();
+      ysSaveState();
+      ysApplyPrefs();
       ysVibrate(12);
-      ysShowToast(ysState.perfMode ? "Performans modu açıldı" : "Tam alev animasyonu açıldı");
+      ysToast(ysState.perfMode ? "Performans modu aktif" : "Tam alev efekti aktif");
     }
 
     function ysToggleHaptic() {
       ysState.haptic = !ysState.haptic;
-      ysSave();
-      ysApplySettings();
+      ysSaveState();
+      ysApplyPrefs();
       if (ysState.haptic) ysVibrate(16);
-      ysShowToast(ysState.haptic ? "Dokunsal titreşim açık" : "Dokunsal titreşim kapalı");
+      ysToast(ysState.haptic ? "Dokunsal titreşim açık" : "Dokunsal titreşim kapalı");
     }
 
-    function ysApplySettings() {
+    function ysApplyPrefs() {
       document.body.classList.toggle("perf-mode", Boolean(ysState.perfMode));
       var perfBtn = document.getElementById("perfToggleBtn");
       var hapBtn = document.getElementById("hapticToggleBtn");
-      if (perfBtn) perfBtn.classList.toggle("on", Boolean(ysState.perfMode));
-      if (hapBtn) hapBtn.classList.toggle("on", Boolean(ysState.haptic));
-    }
-
-    function ysRenderSaved() {
-      var box = document.getElementById("savedAccountsBox");
-      var list = document.getElementById("savedAccountsList");
-      var accs = ysState.users.filter(function (x) { return x.id !== "guest_user"; });
-      list.innerHTML = "";
-      if (!accs.length) { box.classList.add("hidden"); return; }
-      box.classList.remove("hidden");
-      for (var i = 0; i < accs.length; i++) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "saved-chip";
-        b.textContent = "@" + accs[i].username;
-        (function (uname) {
-          b.onclick = function () {
-            ysVibrate(10);
-            ysSwitchAuth("login");
-            document.getElementById("loginUsername").value = uname;
-            document.getElementById("loginPassword").focus();
-          };
-        })(accs[i].username);
-        list.appendChild(b);
+      if (perfBtn) {
+        perfBtn.textContent = ysState.perfMode ? "Açık" : "Kapalı";
+        perfBtn.className = ysState.perfMode
+          ? "rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
+          : "rounded-xl bg-white border border-emerald-200 px-3 py-1.5 text-xs font-extrabold text-emerald-800 transition cursor-pointer";
+      }
+      if (hapBtn) {
+        hapBtn.textContent = ysState.haptic ? "Açık" : "Kapalı";
+        hapBtn.className = ysState.haptic
+          ? "rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
+          : "rounded-xl bg-white border border-emerald-200 px-3 py-1.5 text-xs font-extrabold text-emerald-800 transition cursor-pointer";
       }
     }
 
     function ysRender() {
-      ysApplySettings();
+      ysApplyPrefs();
 
-      if (ysState.banned) {
+      if (ysState.bannedForYakupStore) {
         document.getElementById("securityLockScreen").classList.remove("hidden");
         return;
       }
       document.getElementById("securityLockScreen").classList.add("hidden");
+
+      var user = ysCurrentUser();
+      var authScreen = document.getElementById("authScreen");
+      var appScreen = document.getElementById("appScreen");
+
       ysRenderSaved();
 
-      var u = ysCurrentUser();
-      var authEl = document.getElementById("authScreen");
-      var appEl = document.getElementById("appScreen");
-
-      if (!u) {
-        authEl.classList.remove("hidden");
-        appEl.classList.add("hidden");
+      if (!user) {
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
         return;
       }
 
-      authEl.classList.add("hidden");
-      appEl.classList.remove("hidden");
+      authScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
 
-      var init = (u.name || u.username || "U").trim().charAt(0).toUpperCase() || "U";
-      document.getElementById("headerUsername").textContent = "@" + u.username;
-      document.getElementById("homeGreetingName").textContent = u.name || u.username;
-      document.getElementById("profileNameInput").value = u.name || "";
-      document.getElementById("profileUsernameInput").value = u.username || "";
+      var initial = (user.name || user.username || "U").trim().charAt(0).toUpperCase() || "U";
 
-      var isGuest = u.id === "guest_user";
+      document.getElementById("headerUsernameText").textContent = "@" + user.username;
+      var headerImg = document.getElementById("headerAvatarImg");
+      var headerFallback = document.getElementById("headerAvatarFallback");
+      if (user.photoDataUrl) {
+        headerImg.src = user.photoDataUrl;
+        headerImg.classList.remove("hidden");
+        headerFallback.classList.add("hidden");
+      } else {
+        headerImg.classList.add("hidden");
+        headerFallback.classList.remove("hidden");
+        headerFallback.textContent = initial;
+      }
+
+      document.getElementById("homeGreetingName").textContent = user.name || user.username;
+      document.getElementById("profileNameInput").value = user.name || "";
+      document.getElementById("profileUsernameInput").value = user.username || "";
+
+      var isGuest = user.id === "guest_user";
       document.getElementById("passwordForm").classList.toggle("hidden", isGuest);
       document.getElementById("guestPassNote").classList.toggle("hidden", !isGuest);
-      document.getElementById("passError").classList.add("hidden");
+      document.getElementById("passErrorMsg").classList.add("hidden");
 
-      var hImg = document.getElementById("headerAvatarImg");
-      var hFb = document.getElementById("headerAvatarFallback");
-      var pImg = document.getElementById("profilePreviewImg");
-      var pFb = document.getElementById("profilePreviewFallback");
-      var rem = document.getElementById("removePhotoBtn");
-
-      if (u.photoDataUrl) {
-        hImg.src = u.photoDataUrl; hImg.classList.remove("hidden"); hFb.classList.add("hidden");
-        pImg.src = u.photoDataUrl; pImg.classList.remove("hidden"); pFb.classList.add("hidden");
-        rem.classList.remove("hidden");
+      var profImg = document.getElementById("profilePreviewImg");
+      var profFallback = document.getElementById("profilePreviewFallback");
+      var removeBtn = document.getElementById("removePhotoBtn");
+      if (user.photoDataUrl) {
+        profImg.src = user.photoDataUrl;
+        profImg.classList.remove("hidden");
+        profFallback.classList.add("hidden");
+        removeBtn.classList.remove("hidden");
       } else {
-        hImg.classList.add("hidden"); hFb.classList.remove("hidden"); hFb.textContent = init;
-        pImg.classList.add("hidden"); pFb.classList.remove("hidden"); pFb.textContent = init;
-        rem.classList.add("hidden");
+        profImg.classList.add("hidden");
+        profFallback.classList.remove("hidden");
+        profFallback.textContent = initial;
+        removeBtn.classList.add("hidden");
       }
 
       ysSwitchTab(ysState.activeTab || "home");
     }
 
     (function () {
-      try {
-        var stage = document.getElementById("flameStage");
-        for (var i = 0; i < 24; i++) {
-          var f = document.createElement("div");
-          var wht = i % 3 === 0;
-          f.className = "flame-tongue " + (wht ? "flame-white" : "flame-green");
-          f.style.left = Math.round((i / 23) * 94) + "%";
-          f.style.width = (wht ? 22 + (i % 18) : 30 + (i % 28)) + "px";
-          f.style.height = (wht ? 70 + (i % 45) : 95 + (i % 65)) + "px";
-          f.style.setProperty("--dur", (3.2 + (i % 5) * 0.5) + "s");
-          f.style.setProperty("--delay", (-((i % 7) * 0.55)) + "s");
-          f.style.setProperty("--sway", ((i % 2 === 0 ? 1 : -1) * (8 + (i % 12))) + "px");
-          f.style.setProperty("--op", "0.85");
-          stage.appendChild(f);
-        }
-      } catch (e) {}
-
-      try {
-        var card = document.getElementById("authCard");
-        var wrap = document.getElementById("authScreen");
-        wrap.addEventListener("pointermove", function (e) {
-          if (e.target.closest("button, input, form, label")) return;
-          var r = wrap.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          var y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = "rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 7).toFixed(2) + "deg)";
-        });
-        wrap.addEventListener("pointerleave", function () {
-          card.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
-      } catch (e) {}
-
-      ysRender();
+      var card = document.getElementById("authCard3D");
+      var wrap = card.parentElement;
+      wrap.addEventListener("pointermove", function (e) {
+        if (e.target.closest("button, input, form, label")) return;
+        var rect = wrap.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = "rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg)";
+      });
+      wrap.addEventListener("pointerleave", function () {
+        card.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
     })();
+
+    ysBuildFlames();
+    ysRender();
   </script>
 </body>
 </html>
