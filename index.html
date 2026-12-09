@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="YakupStore Car Parking mağaza. Oyun içi ID, aktif sohbet, sipariş talebi, titreşim ve ses efektli sürüm." />
-  <meta name="google-site-verification" content="LEiUDHuAd3ZbWvVc1KYvC0fy3N1g0OrKSDp6GdlqfJ8" />
-  <title>YakupStore • Car Parking</title>
+  <meta name="description" content="YakupStore resmi sayfası. Coin, Para, Araba ve Hesap kategorileriyle dijital mağaza." />
+  <title>YakupStore</title>
   <style>
     :root {
       --bg-dark: #03120a;
-      --bg-day: #e8fbf2;
       --emerald: #10b981;
       --emerald-dark: #047857;
       --emerald-deep: #064e3b;
@@ -31,130 +29,107 @@
       background: var(--bg-dark);
       color: var(--emerald-deep);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      transition: background 0.35s ease;
     }
 
-    body.morning-mode {
-      background: var(--bg-day);
-    }
-
+    /* Alev Arka Planı */
     .flame-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 105%, rgba(251, 146, 60, 0.32) 0%, rgba(16, 185, 129, 0.42) 34%, rgba(5, 36, 22, 0.94) 68%, var(--bg-dark) 100%);
-      transition: background 0.35s ease, opacity 0.35s ease;
-    }
-
-    body.morning-mode .flame-stage {
-      background:
-        radial-gradient(circle at 50% 105%, rgba(16, 185, 129, 0.25) 0%, rgba(167, 243, 208, 0.45) 45%, rgba(236, 253, 245, 0.92) 100%);
+      background: radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.4) 0%, rgba(6, 40, 24, 0.92) 56%, var(--bg-dark) 100%);
     }
 
     .flame-glow-base {
       position: absolute;
-      left: -22%;
-      right: -22%;
-      bottom: -12%;
-      height: 52%;
+      left: -18%;
+      right: -18%;
+      bottom: -10%;
+      height: 44%;
       background:
-        radial-gradient(ellipse at 18% 88%, rgba(251, 146, 60, 0.45) 0%, rgba(16, 185, 129, 0.35) 42%, transparent 74%),
-        radial-gradient(ellipse at 50% 92%, rgba(255, 255, 255, 0.75) 0%, rgba(52, 211, 153, 0.58) 38%, rgba(245, 158, 11, 0.25) 62%, transparent 78%),
-        radial-gradient(ellipse at 82% 88%, rgba(251, 146, 60, 0.45) 0%, rgba(16, 185, 129, 0.35) 42%, transparent 74%);
+        radial-gradient(ellipse at 24% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%),
+        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.72) 0%, rgba(16, 185, 129, 0.54) 40%, transparent 72%),
+        radial-gradient(ellipse at 76% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%);
       filter: blur(22px);
-      animation: pulseBase 2.8s ease-in-out infinite alternate;
-    }
-
-    body.morning-mode .flame-glow-base {
-      opacity: 0.45;
+      animation: pulseBase 3.2s ease-in-out infinite alternate;
     }
 
     .flame-tongue {
       position: absolute;
-      bottom: -52px;
-      border-radius: 55% 45% 38% 62% / 78% 78% 22% 22%;
+      bottom: -48px;
+      border-radius: 55% 45% 42% 58% / 75% 75% 25% 25%;
       transform-origin: bottom center;
-      filter: blur(1px);
-      animation: riseFlame var(--dur, 3.6s) ease-in infinite;
+      filter: blur(1.2px);
+      animation: riseFlame var(--dur, 4s) ease-in infinite;
       animation-delay: var(--delay, 0s);
       opacity: 0;
     }
 
     .flame-green {
-      background: linear-gradient(to top, #047857 0%, #10b981 42%, #6ee7b7 78%, rgba(255, 255, 255, 0.95) 100%);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
-    }
-
-    .flame-ember {
-      background: linear-gradient(to top, #ea580c 0%, #f59e0b 45%, #fde047 82%, rgba(255, 255, 255, 0.96) 100%);
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.65);
+      background: linear-gradient(to top, #059669 0%, #10b981 44%, #6ee7b7 78%, rgba(255, 255, 255, 0.94) 100%);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
     }
 
     .flame-white {
-      background: linear-gradient(to top, #10b981 0%, #a7f3d0 28%, #ffffff 72%, #ffffff 100%);
-      box-shadow: 0 0 28px rgba(255, 255, 255, 0.8);
+      background: linear-gradient(to top, #10b981 0%, #a7f3d0 30%, #ffffff 75%, #ffffff 100%);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.75);
     }
 
-    .spark-dot {
-      position: absolute;
-      bottom: 6%;
-      width: var(--sz, 5px);
-      height: var(--sz, 5px);
-      border-radius: 999px;
-      background: #fde047;
-      box-shadow: 0 0 10px #fb923c, 0 0 18px #ffffff;
-      animation: riseSpark var(--sdur, 2.6s) linear infinite;
-      animation-delay: var(--sdelay, 0s);
-      opacity: 0;
+    /* Performans Modu (Hafif Alevler) */
+    body.perf-mode .flame-tongue {
+      animation: none !important;
+      display: none !important;
     }
-
-    body.morning-mode .flame-tongue,
-    body.morning-mode .spark-dot {
-      opacity: 0.25;
+    body.perf-mode .flame-glow-base {
+      animation: none !important;
+      opacity: 0.75;
     }
 
     @keyframes riseFlame {
-      0% { transform: translate3d(0, 12px, 0) scaleX(1.05) scaleY(0.72); opacity: 0; }
-      14% { opacity: var(--op, 0.9); }
-      52% { transform: translate3d(var(--sway, 14px), -40vh, 0) scaleX(0.82) scaleY(1.18); opacity: calc(var(--op, 0.9) * 0.86); }
-      100% { transform: translate3d(calc(var(--sway, 14px) * -0.65), -84vh, 0) scaleX(0.42) scaleY(1.32); opacity: 0; }
-    }
-
-    @keyframes riseSpark {
-      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
-      20% { opacity: 0.95; }
-      80% { opacity: 0.7; }
-      100% { transform: translate3d(var(--sdrift, 18px), -68vh, 0) scale(0.2); opacity: 0; }
+      0% { transform: translate3d(0, 10px, 0) scaleX(1) scaleY(0.75); opacity: 0; }
+      15% { opacity: var(--op, 0.86); }
+      55% { transform: translate3d(var(--sway, 12px), -36vh, 0) scaleX(0.84) scaleY(1.16); opacity: calc(var(--op, 0.86) * 0.85); }
+      100% { transform: translate3d(calc(var(--sway, 12px) * -0.6), -78vh, 0) scaleX(0.45) scaleY(1.28); opacity: 0; }
     }
 
     @keyframes pulseBase {
-      0% { transform: scaleY(0.92); opacity: 0.8; }
-      100% { transform: scaleY(1.1); opacity: 1; }
+      0% { transform: scaleY(0.92); opacity: 0.78; }
+      100% { transform: scaleY(1.08); opacity: 1; }
     }
 
     .hidden { display: none !important; }
 
-    .toast-banner {
+    /* Şık Marka Bildirim Bandı (Toast) */
+    .ys-toast {
       position: fixed;
-      top: 62px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
-      max-width: 390px;
-      width: calc(100% - 28px);
-      background: #064e3b;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 78, 59, 0.96);
       color: #ffffff;
       border: 1.5px solid #6ee7b7;
-      border-radius: 16px;
-      padding: 10px 14px;
+      border-radius: 999px;
+      padding: 9px 16px;
       font-size: 12px;
       font-weight: 800;
-      text-align: center;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
       pointer-events: none;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ys-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
 
     .app-shell {
@@ -308,7 +283,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
     }
 
     .field { margin-top: 12px; }
@@ -322,8 +296,7 @@
       margin-bottom: 5px;
     }
 
-    .field-input,
-    .field-select {
+    .field-input {
       width: 100%;
       border: 1.5px solid var(--border);
       background: #f8fffc;
@@ -335,8 +308,7 @@
       outline: none;
     }
 
-    .field-input:focus,
-    .field-select:focus {
+    .field-input:focus {
       border-color: var(--emerald);
       background: #ffffff;
     }
@@ -355,7 +327,6 @@
       font-weight: 800;
       cursor: pointer;
       padding: 4px 6px;
-      touch-action: manipulation;
     }
 
     .error-msg {
@@ -425,58 +396,22 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(4, 34, 21, 0.9);
+      background: rgba(4, 34, 21, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(167, 243, 208, 0.22);
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-
-    body.morning-mode .top-header {
-      background: rgba(255, 255, 255, 0.92);
-      border-bottom: 1px solid var(--border);
     }
 
     .top-brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .top-title { color: #ffffff; font-size: 16px; font-weight: 900; line-height: 1.1; }
-    body.morning-mode .top-title { color: var(--emerald-deep); }
     .top-title span { color: #6ee7b7; }
-    body.morning-mode .top-title span { color: var(--emerald); }
     .top-sub { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #a7f3d0; }
-    body.morning-mode .top-sub { color: var(--emerald-dark); }
     .status-dot { width: 6px; height: 6px; border-radius: 999px; background: #6ee7b7; display: inline-block; }
-    body.morning-mode .status-dot { background: var(--emerald); }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .day-cycle-btn {
-      border: 1px solid rgba(167, 243, 208, 0.35);
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #ecfdf5;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-
-    body.morning-mode .day-cycle-btn {
-      background: var(--mint);
-      color: var(--emerald-deep);
-      border-color: var(--border);
-    }
 
     .profile-pill {
       display: flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid var(--border);
+      border: none;
       border-radius: 999px;
       background: #ffffff;
       color: var(--emerald-deep);
@@ -485,7 +420,7 @@
       font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
-      max-width: 132px;
+      max-width: 150px;
     }
 
     .avatar-mini {
@@ -510,51 +445,11 @@
       border: 1.5px solid var(--border);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .id-chip-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--emerald-deep);
-    }
-
-    .empty-store-box {
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 20px 16px;
-      text-align: center;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .empty-store-icon {
-      width: 50px;
-      height: 50px;
-      margin: 0 auto 10px;
-      border-radius: 16px;
-      background: var(--mint);
-      border: 1.5px solid var(--border);
-      color: var(--emerald-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 900;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      margin-bottom: 12px;
     }
 
     .cat-grid {
-      margin-top: 12px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
@@ -568,7 +463,7 @@
       text-align: left;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
     }
 
     .cat-card:active { transform: scale(0.97); }
@@ -590,121 +485,7 @@
     .cat-name { margin-top: 12px; font-size: 16px; font-weight: 900; color: var(--emerald-deep); }
     .cat-note { margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--emerald-dark); }
 
-    .order-box {
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .order-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .order-item {
-      background: var(--mint);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--emerald-deep);
-    }
-
-    .chat-layout {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      gap: 10px;
-    }
-
-    .chat-header-card {
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .chat-stream {
-      flex: 1;
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .msg-bubble {
-      max-width: 84%;
-      padding: 9px 12px;
-      border-radius: 16px;
-      font-size: 12px;
-      line-height: 1.45;
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .msg-them {
-      align-self: flex-start;
-      background: var(--mint);
-      border: 1px solid var(--border);
-      color: var(--emerald-deep);
-    }
-
-    .msg-me {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-    }
-
-    .msg-meta {
-      font-size: 10px;
-      opacity: 0.78;
-      margin-top: 3px;
-      font-weight: 700;
-    }
-
-    .chat-input-bar {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .chat-input {
-      flex: 1;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--emerald-deep);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .chat-send-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 0 16px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
+    .empty-center { height: 100%; display: flex; align-items: center; justify-content: center; }
 
     .photo-panel {
       display: flex;
@@ -762,13 +543,71 @@
       width: 100%;
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 11px;
       background: var(--mint);
       color: var(--emerald-deep);
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
+    }
+
+    .btn-outline-danger {
+      margin-top: 8px;
+      width: 100%;
+      border: 1.5px solid #fecaca;
+      border-radius: 14px;
+      padding: 10px;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Ayar Satırı & Anahtar (Toggle) */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .switch-btn {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      padding: 3px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-btn.on {
+      background: var(--emerald);
+    }
+
+    .switch-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-btn.on .switch-knob {
+      transform: translateX(20px);
     }
 
     .bottom-bar {
@@ -780,12 +619,6 @@
       background: rgba(4, 34, 21, 0.94);
       backdrop-filter: blur(12px);
       border-top: 1px solid rgba(167, 243, 208, 0.22);
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-
-    body.morning-mode .bottom-bar {
-      background: rgba(255, 255, 255, 0.94);
-      border-top: 1px solid var(--border);
     }
 
     .nav-item {
@@ -798,10 +631,6 @@
       font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
-    }
-
-    body.morning-mode .nav-item {
-      color: var(--emerald-deep);
     }
 
     .nav-item.active {
@@ -847,14 +676,24 @@
       cursor: pointer;
       touch-action: manipulation;
     }
+
+    .modal-btn-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
+  <!-- Üst Bildirim Bandı (Toast) -->
+  <div id="ysToast" class="ys-toast" role="status" aria-live="polite">
+    <span>🔥</span>
+    <span id="ysToastText">İşlem tamamlandı</span>
+  </div>
+
   <div id="flameStage" class="flame-stage" aria-hidden="true">
     <div class="flame-glow-base"></div>
   </div>
-
-  <div id="toastBanner" class="toast-banner hidden"></div>
 
   <!-- YakupStore İsim Güvenlik Kilidi -->
   <div id="securityLockScreen" class="modal-backdrop hidden">
@@ -864,20 +703,35 @@
       <p style="margin:0;font-size:13px;color:#334155;line-height:1.5;">
         <strong>YakupStore</strong> marka adını veya benzerini kimse kullanamaz. Bu ismi kullandığın için siteye girişin engellendi.
       </p>
-      <button type="button" id="resetLockBtn" class="btn-danger">Başka Bir Adla Tekrar Dene</button>
+      <button type="button" onclick="ysResetLock()" class="btn-danger">Başka Bir Adla Tekrar Dene</button>
     </div>
   </div>
 
   <!-- Yakında Sizlerle Modalı -->
   <div id="comingSoonModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <span id="modalBadge" class="welcome-pill">CAR PARKING</span>
+      <span id="modalBadge" class="welcome-pill">KATEGORİ</span>
       <div id="modalSymbol" style="margin:14px auto;width:58px;height:58px;border-radius:18px;background:#ecfdf5;border:1.5px solid #a7f3d0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#047857;">*</div>
       <h3 style="margin:4px 0 6px;font-size:22px;font-weight:900;color:#064e3b;">Yakında sizlerle!</h3>
       <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
         Bu bölüm şu anda hazırlanıyor. Çok yakında <strong>YakupStore</strong> güvencesiyle aktif olacak.
       </p>
-      <button type="button" id="closeModalBtn" class="btn-primary">Tamam</button>
+      <button type="button" onclick="ysCloseModal()" class="btn-primary">Tamam</button>
+    </div>
+  </div>
+
+  <!-- Çıkış / Hafıza Temizleme Onay Modalı -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <span class="welcome-pill">ONAY GEREKLİ</span>
+      <h3 id="confirmTitle" style="margin:12px 0 6px;font-size:19px;font-weight:900;color:#064e3b;">Emin misiniz?</h3>
+      <p id="confirmDesc" style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
+        Bu işlemi onaylıyor musunuz?
+      </p>
+      <div class="modal-btn-row">
+        <button type="button" onclick="ysCloseConfirm()" class="btn-secondary" style="margin-top:0;">Vazgeç</button>
+        <button id="confirmActionBtn" type="button" class="btn-danger" style="margin-top:0;">Onayla</button>
+      </div>
     </div>
   </div>
 
@@ -891,12 +745,12 @@
             <div class="brand-badge">🔥</div>
             <h1 class="brand-title">Yakup<span>Store</span></h1>
           </div>
-          <p class="brand-caption">Car Parking • Alev Temalı &amp; Marka Korumalı Mağaza</p>
+          <p class="brand-caption">3D Perspektif • Kalıcı Hafızalı &amp; Marka Korumalı Dijital Mağaza</p>
         </div>
 
         <div class="auth-tabs">
-          <button id="tabLoginBtn" type="button" class="auth-tab active">Giriş Yap</button>
-          <button id="tabRegisterBtn" type="button" class="auth-tab">Kaydol</button>
+          <button id="tabLoginBtn" type="button" onclick="ysSwitchAuth('login')" class="auth-tab active">Giriş Yap</button>
+          <button id="tabRegisterBtn" type="button" onclick="ysSwitchAuth('register')" class="auth-tab">Kaydol</button>
         </div>
 
         <div id="savedAccountsBox" class="saved-accounts hidden">
@@ -904,48 +758,44 @@
           <div id="savedAccountsList" class="saved-chips"></div>
         </div>
 
-        <form id="loginForm" novalidate>
+        <form id="loginForm" onsubmit="ysHandleLogin(event)">
           <div class="field">
             <label for="loginUsername" class="field-label">Kullanıcı Adınız</label>
-            <input id="loginUsername" type="text" autocomplete="username" placeholder="Örn: ahmet_yilmaz" class="field-input" />
+            <input id="loginUsername" type="text" required autocomplete="username" placeholder="Örn: ahmet_yilmaz" class="field-input" />
           </div>
           <div class="field">
             <label for="loginPassword" class="field-label">Şifreniz</label>
             <div class="pass-box">
-              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" class="field-input" style="padding-right:62px;" />
-              <button type="button" id="toggleLoginPassBtn" class="pass-btn">Göster</button>
+              <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="field-input" style="padding-right:62px;" />
+              <button type="button" onclick="ysTogglePass('loginPassword', this)" class="pass-btn">Göster</button>
             </div>
           </div>
           <div id="loginError" class="error-msg hidden"></div>
-          <button type="submit" id="loginSubmitBtn" class="btn-primary">Giriş Yap →</button>
+          <button type="submit" class="btn-primary">Giriş Yap →</button>
         </form>
 
-        <form id="registerForm" class="hidden" novalidate>
+        <form id="registerForm" onsubmit="ysHandleRegister(event)" class="hidden">
           <div class="field">
             <label for="regName" class="field-label">Adınız</label>
-            <input id="regName" type="text" placeholder="Adınızı yazın" class="field-input" />
+            <input id="regName" type="text" required placeholder="Adınızı yazın" class="field-input" />
           </div>
           <div class="field">
             <label for="regUsername" class="field-label">Kullanıcı Adınız</label>
-            <input id="regUsername" type="text" placeholder="Örn: oyuncu_01" class="field-input" />
-          </div>
-          <div class="field">
-            <label for="regGameId" class="field-label">Car Parking Oyun İçi ID (İsteğe Bağlı)</label>
-            <input id="regGameId" type="text" placeholder="Örn: AB123456" class="field-input" />
+            <input id="regUsername" type="text" required placeholder="Örn: oyuncu_01" class="field-input" />
           </div>
           <div class="field">
             <label for="regPassword" class="field-label">Şifre Oluşturun</label>
             <div class="pass-box">
-              <input id="regPassword" type="password" placeholder="En az 4 karakter" class="field-input" style="padding-right:62px;" />
-              <button type="button" id="toggleRegPassBtn" class="pass-btn">Göster</button>
+              <input id="regPassword" type="password" required minlength="4" placeholder="En az 4 karakter" class="field-input" style="padding-right:62px;" />
+              <button type="button" onclick="ysTogglePass('regPassword', this)" class="pass-btn">Göster</button>
             </div>
           </div>
           <div id="registerError" class="error-msg hidden"></div>
-          <button type="submit" id="registerSubmitBtn" class="btn-primary">Hesap Oluştur &amp; Kaydol →</button>
+          <button type="submit" class="btn-primary">Hesap Oluştur &amp; Kaydol →</button>
         </form>
 
         <div class="guest-wrap">
-          <button type="button" id="guestLoginBtn" class="guest-btn">Standart Misafir Girişi ile Keşfet</button>
+          <button type="button" onclick="ysGuestLogin()" class="guest-btn">Standart Misafir Girişi ile Keşfet</button>
         </div>
       </div>
     </section>
@@ -957,853 +807,717 @@
           <div class="brand-badge" style="width:34px;height:34px;font-size:16px;border-radius:11px;">🔥</div>
           <div>
             <div class="top-title">Yakup<span>Store</span></div>
-            <div class="top-sub"><span class="status-dot"></span><span id="dayStatusLabel">Akşam Modu</span></div>
+            <div class="top-sub">
+              <span class="status-dot"></span>
+              <span>Hafıza Aktif</span>
+            </div>
           </div>
         </div>
-        <div class="header-actions">
-          <button type="button" id="dayCycleBtn" class="day-cycle-btn">Sabah Modu</button>
-          <button type="button" id="headerProfileBtn" class="profile-pill">
-            <span id="headerAvatar" class="avatar-mini">Y</span>
-            <span id="headerName">Kullanıcı</span>
-          </button>
-        </div>
+
+        <button type="button" onclick="ysSwitchTab('profile')" class="profile-pill">
+          <img id="headerAvatarImg" src="" alt="Profil" class="avatar-mini hidden" />
+          <span id="headerAvatarFallback" class="avatar-mini">U</span>
+          <span id="headerUsername" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@kullanici</span>
+        </button>
       </header>
 
       <div class="scroll-body">
-        <!-- MAĞAZA SEKMESİ -->
-        <section id="tabStore">
+        <!-- 1. ANA SAYFA -->
+        <section id="tabHome">
           <div class="surface-card">
-            <span class="welcome-pill">Car Parking Vitrin</span>
-            <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;color:#064e3b;">Hoşgeldiniz, <span id="welcomeUser">Oyuncu</span></h2>
-            <p style="margin:0;font-size:12px;color:#065f46;line-height:1.45;">
-              Sadece <strong>Car Parking</strong> kategorilerini seç veya sipariş talebi oluştur.
-            </p>
-            <div class="id-chip-row">
-              <span>Oyun İçi ID: <strong id="storeGameIdLabel">Belirlenmedi</strong></span>
-              <button type="button" id="editGameIdJumpBtn" class="btn-sm-green" style="padding:5px 10px;font-size:11px;">ID Düzenle</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;">Kategoriler</div>
+                <h2 style="margin:4px 0 0;font-size:18px;font-weight:900;color:#064e3b;">
+                  Ne arıyorsun, <span id="homeGreetingName">Dostum</span>?
+                </h2>
+              </div>
+              <span class="welcome-pill">4 Bölüm</span>
             </div>
-          </div>
-
-          <div id="emptyStoreBox" class="empty-store-box">
-            <div class="empty-store-icon">CPM</div>
-            <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:#064e3b;">Henüz Car Parking ilanı yok</h3>
-            <p style="margin:0 0 12px;font-size:12px;color:#065f46;line-height:1.45;">
-              İlanlar şu an açılış aşamasında. Aşağıdaki kategorilerden seçebilir veya doğrudan sipariş talebi gönderebilirsin.
+            <p style="margin:6px 0 0;font-size:12px;color:#065f46;opacity:0.85;">
+              Aşağıdaki 4 kategoriden birine dokunabilirsin.
             </p>
-            <button type="button" id="storeInfoBtn" class="btn-sm-green">İlan Açılışı Hakkında Bilgi</button>
           </div>
 
           <div class="cat-grid">
-            <button type="button" class="cat-card" data-badge="Coin" data-symbol="🪙">
+            <button type="button" onclick="ysOpenCat('COİN KATEGORİSİ', '🪙')" class="cat-card">
               <div class="cat-icon-box">🪙</div>
               <div class="cat-name">Coin</div>
-              <div class="cat-note">Car Parking Coin</div>
+              <div class="cat-note">Yakında sizlerle</div>
             </button>
-            <button type="button" class="cat-card" data-badge="Para" data-symbol="💵">
+            <button type="button" onclick="ysOpenCat('PARA KATEGORİSİ', '💵')" class="cat-card">
               <div class="cat-icon-box">💵</div>
               <div class="cat-name">Para</div>
-              <div class="cat-note">Oyun İçi Bakiye</div>
+              <div class="cat-note">Yakında sizlerle</div>
             </button>
-            <button type="button" class="cat-card" data-badge="Araba" data-symbol="🏎️">
-              <div class="cat-icon-box">🏎️</div>
+            <button type="button" onclick="ysOpenCat('ARABA KATEGORİSİ', '🚗')" class="cat-card">
+              <div class="cat-icon-box">🚗</div>
               <div class="cat-name">Araba</div>
-              <div class="cat-note">Özel &amp; Modifiye Araç</div>
+              <div class="cat-note">Yakında sizlerle</div>
             </button>
-            <button type="button" class="cat-card" data-badge="Hesap" data-symbol="🎮">
+            <button type="button" onclick="ysOpenCat('HESAP KATEGORİSİ', '🎮')" class="cat-card">
               <div class="cat-icon-box">🎮</div>
               <div class="cat-name">Hesap</div>
-              <div class="cat-note">Hazır Car Parking Hesap</div>
+              <div class="cat-note">Yakında sizlerle</div>
             </button>
           </div>
+        </section>
 
-          <!-- SİPARİŞ TALEBİ FORMU -->
-          <div class="order-box">
-            <span class="welcome-pill">Sipariş Talebi</span>
-            <h3 style="margin:8px 0 4px;font-size:17px;font-weight:900;color:#064e3b;">@yakupsefa31tt TikTok'a Talep Gönder</h3>
-            <p style="margin:0 0 10px;font-size:12px;color:#065f46;line-height:1.45;">
-              Talep oluşturulduğunda sohbete kayıt düşer ve <strong>yakupsefa31tt</strong> TikTok hesabına yönlendirilirsin.
+        <!-- 2. İLANLAR (BOŞ VİTRİN) -->
+        <section id="tabListings" class="empty-center hidden">
+          <div class="surface-card" style="text-align:center;width:100%;">
+            <div class="cat-icon-box" style="margin:0 auto 12px;">🔥</div>
+            <h2 style="margin:0;font-size:18px;font-weight:900;color:#064e3b;">Şu An Aktif İlan Yok</h2>
+            <p style="margin:6px 0 0;font-size:12px;color:#065f46;line-height:1.5;">
+              Vitrin şu anda boş. İstersen kategorilere göz atabilir veya profilini düzenleyebilirsin.
             </p>
-
-            <form id="orderForm" novalidate>
-              <div class="field" style="margin-top:8px;">
-                <label for="orderCategory" class="field-label">Kategori</label>
-                <select id="orderCategory" class="field-select">
-                  <option value="Coin">Coin</option>
-                  <option value="Para">Para</option>
-                  <option value="Araba">Araba</option>
-                  <option value="Hesap">Hesap</option>
-                </select>
-              </div>
-
-              <div class="field" style="margin-top:8px;">
-                <label for="orderGameIdInput" class="field-label">Car Parking Oyun İçi ID</label>
-                <input id="orderGameIdInput" type="text" placeholder="Örn: CPM-884210" class="field-input" />
-              </div>
-
-              <div class="field" style="margin-top:8px;">
-                <label for="orderDetailInput" class="field-label">İstenen Paket / Araç / Hesap Detayı</label>
-                <input id="orderDetailInput" type="text" placeholder="Örn: W16 araç veya 50M para" class="field-input" />
-              </div>
-
-              <div id="orderError" class="error-msg hidden"></div>
-
-              <button type="submit" id="submitOrderBtn" class="btn-primary">Sipariş Talebi Oluştur &amp; TikTok'a Git →</button>
-            </form>
-
-            <div id="orderHistoryList" class="order-list"></div>
+            <button type="button" onclick="ysSwitchTab('home')" class="btn-primary">Kategorilere Dön</button>
           </div>
         </section>
 
-        <!-- AKTİF SOHBET SİMÜLASYONU SEKMESİ -->
-        <section id="tabChat" class="chat-layout hidden">
-          <div class="chat-header-card">
-            <div>
-              <div style="font-size:14px;font-weight:900;color:#064e3b;">YakupStore Destek &amp; Sipariş Hattı</div>
-              <div style="font-size:11px;font-weight:700;color:#047857;">@yakupsefa31tt • Aktif Simülasyon</div>
-            </div>
-            <button type="button" id="openTiktokDirectBtn" class="btn-sm-green" style="padding:6px 10px;font-size:11px;">TikTok</button>
-          </div>
-
-          <div id="chatStream" class="chat-stream"></div>
-
-          <form id="chatForm" class="chat-input-bar" novalidate>
-            <input id="chatInput" type="text" placeholder="Mesaj yaz (ör: W16 fiyat nedir?)" class="chat-input" />
-            <button type="submit" class="chat-send-btn">Gönder</button>
-          </form>
-        </section>
-
-        <!-- PROFİL SEKMESİ -->
+        <!-- 3. PROFİL VE GÜVENLİK / PERFORMANS AYARLARI -->
         <section id="tabProfile" class="hidden">
+          <!-- Profil Bilgileri Kartı -->
           <div class="surface-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <h3 style="margin:0;font-size:18px;font-weight:900;color:#064e3b;">Profil Ayarları</h3>
-              <span id="profileRoleBadge" class="welcome-pill">Üye</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <h2 style="margin:0;font-size:16px;font-weight:900;color:#064e3b;">Profil Bilgileri</h2>
+              <span id="profileSavedBadge" class="welcome-pill">Kaydedildi</span>
             </div>
 
             <div class="photo-panel">
-              <div id="profileAvatarPreview" class="avatar-large">Y</div>
-              <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+              <img id="profilePreviewImg" src="" alt="Profil Fotoğrafı" class="avatar-large hidden" />
+              <div id="profilePreviewFallback" class="avatar-large">U</div>
+              <input id="profilePhotoInput" type="file" accept="image/*" onchange="ysHandlePhoto(event)" class="hidden" />
               <div class="photo-btns">
-                <button type="button" id="uploadAvatarBtn" class="btn-sm-green">Fotoğraf Yükle</button>
-                <button type="button" id="removeAvatarBtn" class="btn-sm-red">Fotoğrafı Kaldır</button>
+                <button type="button" onclick="ysVibrate(12); document.getElementById('profilePhotoInput').click()" class="btn-sm-green">📷 Fotoğraf Koy (Galeri / Dosya)</button>
+                <button id="removePhotoBtn" type="button" onclick="ysRemovePhoto()" class="btn-sm-red hidden">Kaldır</button>
               </div>
+              <p style="margin:8px 0 0;font-size:11px;color:#065f46;opacity:0.8;">
+                Galeriden veya dosyalardan fotoğraf seçebilirsin.
+              </p>
             </div>
 
-            <div class="field">
-              <label for="profileNameInput" class="field-label">Görünen Ad</label>
-              <input id="profileNameInput" type="text" class="field-input" placeholder="Adınız" />
+            <form id="profileForm" onsubmit="ysSaveProfile(event)">
+              <div class="field">
+                <label for="profileNameInput" class="field-label">Adınız</label>
+                <input id="profileNameInput" type="text" required placeholder="Adınız" class="field-input" />
+              </div>
+              <div class="field">
+                <label for="profileUsernameInput" class="field-label">Kullanıcı Adınız</label>
+                <input id="profileUsernameInput" type="text" required placeholder="Kullanıcı adınız" class="field-input" />
+              </div>
+              <div id="profileError" class="error-msg hidden"></div>
+              <button type="submit" class="btn-primary">Profili Kaydet</button>
+            </form>
+          </div>
+
+          <!-- Şifre Güncelleme Kartı -->
+          <div id="passwordCard" class="surface-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">Şifre Güncelleme</h3>
+              <span class="welcome-pill" style="font-size:11px;">Güvenlik</span>
+            </div>
+            <p id="guestPassNote" class="hidden" style="margin:8px 0 0;font-size:12px;color:#065f46;line-height:1.4;">
+              Misafir hesabında şifre bulunmaz. Kendi hesabını oluşturmak için çıkış yapıp Kaydol sekmesini kullanabilirsin.
+            </p>
+            <form id="passwordForm" onsubmit="ysChangePassword(event)">
+              <div class="field">
+                <label for="oldPassInput" class="field-label">Mevcut Şifreniz</label>
+                <input id="oldPassInput" type="password" required placeholder="••••••••" class="field-input" />
+              </div>
+              <div class="field">
+                <label for="newPassInput" class="field-label">Yeni Şifre (En Az 4 Karakter)</label>
+                <div class="pass-box">
+                  <input id="newPassInput" type="password" required minlength="4" placeholder="Yeni şifreniz" class="field-input" style="padding-right:62px;" />
+                  <button type="button" onclick="ysTogglePass('newPassInput', this)" class="pass-btn">Göster</button>
+                </div>
+              </div>
+              <div id="passError" class="error-msg hidden"></div>
+              <button type="submit" class="btn-primary">Şifreyi Güncelle</button>
+            </form>
+          </div>
+
+          <!-- Görünüm & Performans Ayarları Kartı -->
+          <div class="surface-card">
+            <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">Görünüm &amp; Cihaz Ayarları</h3>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#064e3b;">Performans Modu</div>
+                <div style="font-size:11px;color:#065f46;opacity:0.8;">Pili korumak için hareketli alevleri hafifletir</div>
+              </div>
+              <button id="perfToggleBtn" type="button" onclick="ysTogglePerfMode()" class="switch-btn" aria-label="Performans Modu">
+                <span class="switch-knob"></span>
+              </button>
             </div>
 
-            <div class="field">
-              <label for="profileUsernameInput" class="field-label">Kullanıcı Adı</label>
-              <input id="profileUsernameInput" type="text" class="field-input" placeholder="kullanici_adi" />
+            <div class="setting-row">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#064e3b;">Dokunsal Titreşim</div>
+                <div style="font-size:11px;color:#065f46;opacity:0.8;">Tuşlara dokunulduğunda hafif titreşim verir</div>
+              </div>
+              <button id="hapticToggleBtn" type="button" onclick="ysToggleHaptic()" class="switch-btn on" aria-label="Dokunsal Titreşim">
+                <span class="switch-knob"></span>
+              </button>
             </div>
 
-            <div class="field">
-              <label for="profileGameIdInput" class="field-label">Car Parking Oyun İçi ID</label>
-              <input id="profileGameIdInput" type="text" class="field-input" placeholder="Örn: TR994821" />
-            </div>
-
-            <div id="profileError" class="error-msg hidden"></div>
-
-            <button type="button" id="saveProfileBtn" class="btn-primary">Değişiklikleri Kaydet</button>
-            <button type="button" id="logoutBtn" class="btn-secondary">Çıkış Yap</button>
+            <button type="button" onclick="ysConfirmLogout()" class="btn-secondary">Çıkış Yap</button>
+            <button type="button" onclick="ysConfirmClearAll()" class="btn-outline-danger">Kayıtlı Tüm Hesapları Hafızadan Sil</button>
           </div>
         </section>
       </div>
 
       <nav class="bottom-bar">
-        <button id="navStoreBtn" type="button" class="nav-item active">Mağaza</button>
-        <button id="navChatBtn" type="button" class="nav-item">Sohbet</button>
-        <button id="navProfileBtn" type="button" class="nav-item">Profil</button>
+        <button id="navBtnHome" type="button" onclick="ysSwitchTab('home')" class="nav-item active">Ana Sayfa</button>
+        <button id="navBtnListings" type="button" onclick="ysSwitchTab('listings')" class="nav-item">İlanlar</button>
+        <button id="navBtnProfile" type="button" onclick="ysSwitchTab('profile')" class="nav-item">Profil</button>
       </nav>
     </main>
   </div>
 
   <script>
-    const ACCOUNTS_KEY = "yakupstore_accounts_v1";
-    const SESSION_KEY = "yakupstore_session_v1";
-    const LOCK_KEY = "yakupstore_name_lock_v1";
-    const TIME_MODE_KEY = "yakupstore_time_mode_v1";
-    const ORDERS_KEY = "yakupstore_orders_v1";
-    const CHAT_KEY = "yakupstore_chat_v1";
-    const TIKTOK_URL = "https://www.tiktok.com/@yakupsefa31tt";
-    const memStore = {};
+    var ysMemStore = null;
+    var ysToastTimer = null;
 
-    function safeGet(key) {
-      try {
-        return window.localStorage.getItem(key);
-      } catch (_) {
-        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
-      }
-    }
+    var ysState = {
+      banned: false,
+      currentUserId: null,
+      activeTab: "home",
+      perfMode: false,
+      haptic: true,
+      users: [
+        { id: "guest_user", name: "Misafir Üye", username: "misafir_uye", password: "", photoDataUrl: "" }
+      ]
+    };
 
-    function safeSet(key, value) {
-      memStore[key] = String(value);
+    function ysVibrate(ms) {
       try {
-        window.localStorage.setItem(key, String(value));
-      } catch (_) {}
-    }
-
-    function safeRemove(key) {
-      delete memStore[key];
-      try {
-        window.localStorage.removeItem(key);
-      } catch (_) {}
-    }
-
-    function safeParseJSON(raw, fallback) {
-      if (!raw) return fallback;
-      try {
-        return JSON.parse(raw);
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    function ysVibrate(pattern) {
-      try {
-        if (navigator && typeof navigator.vibrate === "function") {
-          navigator.vibrate(pattern || [30]);
+        if (ysState.haptic && navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(ms || 12);
         }
-      } catch (_) {}
+      } catch (e) {}
     }
 
-    function ysPlaySound(type) {
+    function ysShowToast(msg) {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
+        var box = document.getElementById("ysToast");
+        var txt = document.getElementById("ysToastText");
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.add("show");
+        if (ysToastTimer) clearTimeout(ysToastTimer);
+        ysToastTimer = setTimeout(function () {
+          box.classList.remove("show");
+        }, 2400);
+      } catch (e) {}
+    }
 
-        const now = ctx.currentTime;
-        if (type === "order") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(587.33, now);
-          osc.frequency.setValueAtTime(880, now + 0.09);
-        } else if (type === "chat") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(660, now);
-        } else {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(440, now);
+    function ysSafeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return ysMemStore; }
+    }
+
+    function ysSafeSet(key, val) {
+      ysMemStore = val;
+      try { window.localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function ysSave() {
+      try {
+        ysSafeSet("yakupstore_v7", JSON.stringify(ysState));
+      } catch (e) {
+        var u = ysCurrentUser();
+        if (u && u.photoDataUrl) {
+          u.photoDataUrl = "";
+          try { ysSafeSet("yakupstore_v7", JSON.stringify(ysState)); } catch (e2) {}
         }
-
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.start(now);
-        osc.stop(now + 0.19);
-      } catch (_) {}
-    }
-
-    let toastTimer = null;
-    function ysNotify(text, kind) {
-      ysVibrate(kind === "order" ? [45, 30, 55] : [25]);
-      ysPlaySound(kind || "tap");
-      const banner = document.getElementById("toastBanner");
-      if (!banner) return;
-      banner.textContent = text;
-      banner.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        banner.classList.add("hidden");
-      }, 2400);
-    }
-
-    let accounts = safeParseJSON(safeGet(ACCOUNTS_KEY), []);
-    if (!Array.isArray(accounts)) accounts = [];
-    let currentUser = safeParseJSON(safeGet(SESSION_KEY), null);
-    let timeMode = safeGet(TIME_MODE_KEY) === "morning" ? "morning" : "evening";
-    let orders = safeParseJSON(safeGet(ORDERS_KEY), []);
-    if (!Array.isArray(orders)) orders = [];
-
-    const defaultMessages = [
-      {
-        sender: "them",
-        author: "YakupStore (@yakupsefa31tt)",
-        text: "Selam! Car Parking sipariş ve ilan hattına hoş geldin. Oyun içi ID'ni ve istediğin kategoriyi yazabilirsin.",
-        time: "Şimdi"
-      }
-    ];
-    let chatMessages = safeParseJSON(safeGet(CHAT_KEY), defaultMessages);
-    if (!Array.isArray(chatMessages) || !chatMessages.length) {
-      chatMessages = defaultMessages.slice();
-    }
-
-    function ysApplyTimeMode() {
-      const isMorning = timeMode === "morning";
-      document.body.classList.toggle("morning-mode", isMorning);
-      const statusLabel = document.getElementById("dayStatusLabel");
-      const cycleBtn = document.getElementById("dayCycleBtn");
-      if (statusLabel) {
-        statusLabel.textContent = isMorning ? "Sabah Modu" : "Akşam Modu";
-      }
-      if (cycleBtn) {
-        cycleBtn.textContent = isMorning ? "Akşam Modu" : "Sabah Modu";
-      }
-      safeSet(TIME_MODE_KEY, timeMode);
-    }
-
-    function ysToggleTimeMode() {
-      timeMode = timeMode === "evening" ? "morning" : "evening";
-      ysApplyTimeMode();
-      ysNotify(timeMode === "morning" ? "Sabah modu açıldı" : "Akşam modu açıldı", "tap");
-    }
-
-    function ysCreateFlames() {
-      const stage = document.getElementById("flameStage");
-      if (!stage) return;
-      const flameCount = 34;
-      for (let i = 0; i < flameCount; i++) {
-        const tongue = document.createElement("div");
-        const mod = i % 4;
-        const kindClass = mod === 0 ? "flame-white" : mod === 1 ? "flame-ember" : "flame-green";
-        tongue.className = "flame-tongue " + kindClass;
-        const w = 16 + ((i * 9) % 28);
-        const h = 70 + ((i * 23) % 130);
-        tongue.style.width = w + "px";
-        tongue.style.height = h + "px";
-        tongue.style.left = ((i * 3.0) % 97) + "%";
-        tongue.style.setProperty("--dur", (2.4 + (i % 6) * 0.55) + "s");
-        tongue.style.setProperty("--delay", ((i % 9) * -0.38) + "s");
-        tongue.style.setProperty("--sway", ((i % 2 === 0 ? 1 : -1) * (10 + (i % 16))) + "px");
-        tongue.style.setProperty("--op", mod === 1 ? "0.84" : "0.92");
-        stage.appendChild(tongue);
-      }
-
-      const sparkCount = 16;
-      for (let s = 0; s < sparkCount; s++) {
-        const spark = document.createElement("div");
-        spark.className = "spark-dot";
-        const sz = 4 + (s % 4);
-        spark.style.setProperty("--sz", sz + "px");
-        spark.style.left = ((s * 6.2 + 2) % 95) + "%";
-        spark.style.setProperty("--sdur", (2.1 + (s % 4) * 0.6) + "s");
-        spark.style.setProperty("--sdelay", ((s % 6) * -0.45) + "s");
-        spark.style.setProperty("--sdrift", ((s % 2 === 0 ? 1 : -1) * (12 + (s % 18))) + "px");
-        stage.appendChild(spark);
       }
     }
 
-    function ysIsProtectedBrandName(val) {
-      const clean = (val || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      return clean.includes("yakupstore") || clean.includes("yakup_store");
+    (function () {
+      try {
+        var raw = ysSafeGet("yakupstore_v7") || ysSafeGet("yakupstore_v6");
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && typeof p === "object") {
+            ysState.banned = Boolean(p.banned);
+            ysState.currentUserId = p.currentUserId || null;
+            ysState.activeTab = p.activeTab || "home";
+            ysState.perfMode = Boolean(p.perfMode);
+            ysState.haptic = p.haptic === undefined ? true : Boolean(p.haptic);
+            if (Array.isArray(p.users) && p.users.length) {
+              ysState.users = p.users;
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+
+    function ysCurrentUser() {
+      if (!ysState.currentUserId) return null;
+      for (var i = 0; i < ysState.users.length; i++) {
+        if (ysState.users[i].id === ysState.currentUserId) return ysState.users[i];
+      }
+      return null;
     }
 
-    function ysTriggerLock() {
-      safeSet(LOCK_KEY, "1");
-      ysNotify("Güvenlik kilidi tetiklendi", "tap");
-      document.getElementById("securityLockScreen").classList.remove("hidden");
+    function ysCleanUname(v) {
+      return String(v || "").trim().replace(/^@+/, "").replace(/\s+/g, "_");
+    }
+
+    function ysForbidden(v) {
+      if (!v) return false;
+      var s = String(v).toLowerCase().replace(/[^a-z0-9ğüşöçı]/g, "");
+      return s.indexOf("yakupstore") !== -1;
+    }
+
+    function ysLock() {
+      ysVibrate(45);
+      ysState.banned = true;
+      ysState.currentUserId = null;
+      ysSave();
+      var el = document.getElementById("securityLockScreen");
+      if (el) el.classList.remove("hidden");
     }
 
     function ysResetLock() {
-      safeRemove(LOCK_KEY);
-      document.getElementById("securityLockScreen").classList.add("hidden");
-      document.getElementById("loginUsername").value = "";
-      document.getElementById("regUsername").value = "";
+      ysVibrate(15);
+      ysState.banned = false;
+      ysSave();
+      var el = document.getElementById("securityLockScreen");
+      if (el) el.classList.add("hidden");
+      ["loginUsername", "regName", "regUsername", "profileNameInput", "profileUsernameInput"].forEach(function (id) {
+        var inp = document.getElementById(id);
+        if (inp) inp.value = "";
+      });
     }
 
     function ysSwitchAuth(mode) {
-      const isLogin = mode === "login";
-      document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
-      document.getElementById("tabRegisterBtn").classList.toggle("active", !isLogin);
-      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
-      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
-      document.getElementById("loginError").classList.add("hidden");
-      document.getElementById("registerError").classList.add("hidden");
-      ysNotify(isLogin ? "Giriş ekranı" : "Kayıt ekranı", "tap");
+      ysVibrate(10);
+      var lBtn = document.getElementById("tabLoginBtn");
+      var rBtn = document.getElementById("tabRegisterBtn");
+      var lForm = document.getElementById("loginForm");
+      var rForm = document.getElementById("registerForm");
+      var lErr = document.getElementById("loginError");
+      var rErr = document.getElementById("registerError");
+
+      if (lErr) lErr.classList.add("hidden");
+      if (rErr) rErr.classList.add("hidden");
+
+      if (mode === "register") {
+        if (rBtn) rBtn.classList.add("active");
+        if (lBtn) lBtn.classList.remove("active");
+        if (rForm) rForm.classList.remove("hidden");
+        if (lForm) lForm.classList.add("hidden");
+      } else {
+        if (lBtn) lBtn.classList.add("active");
+        if (rBtn) rBtn.classList.remove("active");
+        if (lForm) lForm.classList.remove("hidden");
+        if (rForm) rForm.classList.add("hidden");
+      }
     }
 
-    function ysTogglePass(inputId, btn) {
-      const inp = document.getElementById(inputId);
+    function ysTogglePass(id, btn) {
+      ysVibrate(8);
+      var inp = document.getElementById(id);
       if (!inp) return;
-      const show = inp.type === "password";
-      inp.type = show ? "text" : "password";
-      btn.textContent = show ? "Gizle" : "Göster";
-    }
-
-    function ysSaveSession(user) {
-      currentUser = user;
-      safeSet(SESSION_KEY, JSON.stringify(user));
-      ysRenderApp();
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Gizle";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Göster";
+      }
     }
 
     function ysHandleLogin(e) {
-      if (e) e.preventDefault();
-      const errBox = document.getElementById("loginError");
-      const username = document.getElementById("loginUsername").value.trim();
-      const password = document.getElementById("loginPassword").value;
+      if (e && e.preventDefault) e.preventDefault();
+      var rawU = document.getElementById("loginUsername").value;
+      var pass = document.getElementById("loginPassword").value;
+      var err = document.getElementById("loginError");
 
-      if (!username || !password) {
-        errBox.textContent = "Kullanıcı adı ve şifre zorunludur.";
-        errBox.classList.remove("hidden");
-        return;
+      if (ysForbidden(rawU)) { ysLock(); return; }
+
+      var uname = ysCleanUname(rawU).toLowerCase();
+      var found = null;
+      for (var i = 0; i < ysState.users.length; i++) {
+        if (ysState.users[i].id !== "guest_user" && ysState.users[i].username.toLowerCase() === uname) {
+          found = ysState.users[i];
+          break;
+        }
       }
-
-      if (ysIsProtectedBrandName(username)) {
-        ysTriggerLock();
-        return;
-      }
-
-      const found = accounts.find(
-        (acc) => acc.username.toLowerCase() === username.toLowerCase() && acc.password === password
-      );
 
       if (!found) {
-        errBox.textContent = "Kullanıcı adı veya şifre hatalı.";
-        errBox.classList.remove("hidden");
+        ysVibrate(30);
+        err.textContent = "Bu kullanıcı adı bulunamadı. Kaydol sekmesinden hesap oluşturabilirsin.";
+        err.classList.remove("hidden");
+        return;
+      }
+      if (found.password !== pass) {
+        ysVibrate(30);
+        err.textContent = "Şifre hatalı. Lütfen tekrar dene.";
+        err.classList.remove("hidden");
         return;
       }
 
-      errBox.classList.add("hidden");
-      ysNotify("Giriş başarılı", "order");
-      ysSaveSession({ ...found, isGuest: false });
+      ysVibrate(18);
+      err.classList.add("hidden");
+      ysState.currentUserId = found.id;
+      ysSave();
+      ysRender();
+      ysShowToast("Hoş geldin, " + found.name + "!");
     }
 
     function ysHandleRegister(e) {
-      if (e) e.preventDefault();
-      const errBox = document.getElementById("registerError");
-      const name = document.getElementById("regName").value.trim();
-      const username = document.getElementById("regUsername").value.trim();
-      const gameId = document.getElementById("regGameId").value.trim();
-      const password = document.getElementById("regPassword").value;
+      if (e && e.preventDefault) e.preventDefault();
+      var name = document.getElementById("regName").value.trim();
+      var rawU = document.getElementById("regUsername").value;
+      var pass = document.getElementById("regPassword").value;
+      var err = document.getElementById("registerError");
 
-      if (!name || !username || password.length < 4) {
-        errBox.textContent = "Ad, kullanıcı adı ve en az 4 karakter şifre girin.";
-        errBox.classList.remove("hidden");
+      if (ysForbidden(name) || ysForbidden(rawU)) { ysLock(); return; }
+
+      var uname = ysCleanUname(rawU);
+      if (!name || !uname) {
+        ysVibrate(30);
+        err.textContent = "Lütfen adınızı ve kullanıcı adınızı eksiksiz girin.";
+        err.classList.remove("hidden");
         return;
       }
 
-      if (ysIsProtectedBrandName(name) || ysIsProtectedBrandName(username)) {
-        ysTriggerLock();
-        return;
+      for (var i = 0; i < ysState.users.length; i++) {
+        if (ysState.users[i].username.toLowerCase() === uname.toLowerCase()) {
+          ysVibrate(30);
+          err.textContent = "Bu kullanıcı adı zaten kayıtlı. Başka bir kullanıcı adı seçin.";
+          err.classList.remove("hidden");
+          return;
+        }
       }
 
-      const exists = accounts.some((acc) => acc.username.toLowerCase() === username.toLowerCase());
-      if (exists) {
-        errBox.textContent = "Bu kullanıcı adı zaten kayıtlı.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-
-      const newUser = {
-        name,
-        username,
-        gameId,
-        password,
-        avatar: "",
-        isGuest: false
-      };
-
-      accounts.push(newUser);
-      safeSet(ACCOUNTS_KEY, JSON.stringify(accounts));
-      errBox.classList.add("hidden");
-      ysRenderSavedAccounts();
-      ysNotify("Hesap oluşturuldu", "order");
-      ysSaveSession(newUser);
+      ysVibrate(20);
+      var created = { id: "u_" + Date.now(), name: name, username: uname, password: pass, photoDataUrl: "" };
+      ysState.users.push(created);
+      ysState.currentUserId = created.id;
+      ysSave();
+      err.classList.add("hidden");
+      ysRender();
+      ysShowToast("Hesabın oluşturuldu! Hoş geldin " + name);
     }
 
     function ysGuestLogin() {
-      ysNotify("Misafir girişi yapıldı", "tap");
-      ysSaveSession({
-        name: "Misafir",
-        username: "misafir",
-        gameId: "",
-        avatar: "",
-        isGuest: true
-      });
+      ysVibrate(15);
+      ysState.currentUserId = "guest_user";
+      ysSave();
+      ysRender();
+      ysShowToast("Misafir olarak giriş yapıldı");
     }
 
-    function ysLogout() {
-      ysNotify("Çıkış yapıldı", "tap");
-      currentUser = null;
-      safeRemove(SESSION_KEY);
-      document.getElementById("appScreen").classList.add("hidden");
-      document.getElementById("authScreen").classList.remove("hidden");
-      ysRenderSavedAccounts();
+    function ysOpenConfirm(title, desc, onConfirm) {
+      ysVibrate(14);
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmDesc").textContent = desc;
+      var btn = document.getElementById("confirmActionBtn");
+      btn.onclick = function () {
+        ysCloseConfirm();
+        onConfirm();
+      };
+      document.getElementById("confirmModal").classList.remove("hidden");
     }
 
-    function ysRenderSavedAccounts() {
-      const box = document.getElementById("savedAccountsBox");
-      const list = document.getElementById("savedAccountsList");
-      if (!accounts.length) {
-        box.classList.add("hidden");
-        return;
-      }
-      box.classList.remove("hidden");
-      list.innerHTML = "";
-      accounts.forEach((acc) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "saved-chip";
-        chip.textContent = "@" + acc.username;
-        chip.addEventListener("click", () => {
-          ysSwitchAuth("login");
-          document.getElementById("loginUsername").value = acc.username;
-          document.getElementById("loginPassword").value = acc.password;
-        });
-        list.appendChild(chip);
-      });
+    function ysCloseConfirm() {
+      document.getElementById("confirmModal").classList.add("hidden");
     }
 
-    function ysGoTab(tab) {
-      document.getElementById("tabStore").classList.toggle("hidden", tab !== "store");
-      document.getElementById("tabChat").classList.toggle("hidden", tab !== "chat");
+    function ysConfirmLogout() {
+      ysOpenConfirm(
+        "Çıkış Yapılsın mı?",
+        "Hesabınız hafızada kalacak, giriş ekranına döneceksiniz.",
+        function () {
+          ysVibrate(15);
+          ysState.currentUserId = null;
+          ysSave();
+          var pw = document.getElementById("loginPassword");
+          if (pw) pw.value = "";
+          ysRender();
+          ysShowToast("Çıkış yapıldı");
+        }
+      );
+    }
+
+    function ysConfirmClearAll() {
+      ysOpenConfirm(
+        "Tüm Hesaplar Silinsin mi?",
+        "Cihaz hafızasındaki kayıtlı tüm kullanıcı hesapları kalıcı olarak temizlenecek.",
+        function () {
+          ysVibrate(30);
+          ysState.users = [
+            { id: "guest_user", name: "Misafir Üye", username: "misafir_uye", password: "", photoDataUrl: "" }
+          ];
+          ysState.currentUserId = null;
+          ysState.activeTab = "home";
+          ysSave();
+          ysRender();
+          ysShowToast("Kayıtlı tüm hesaplar temizlendi");
+        }
+      );
+    }
+
+    function ysSwitchTab(tab) {
+      ysVibrate(10);
+      ysState.activeTab = tab;
+      ysSave();
+
+      document.getElementById("tabHome").classList.toggle("hidden", tab !== "home");
+      document.getElementById("tabListings").classList.toggle("hidden", tab !== "listings");
       document.getElementById("tabProfile").classList.toggle("hidden", tab !== "profile");
 
-      document.getElementById("navStoreBtn").classList.toggle("active", tab === "store");
-      document.getElementById("navChatBtn").classList.toggle("active", tab === "chat");
-      document.getElementById("navProfileBtn").classList.toggle("active", tab === "profile");
-
-      if (tab === "chat") {
-        ysRenderChat();
-      }
+      document.getElementById("navBtnHome").classList.toggle("active", tab === "home");
+      document.getElementById("navBtnListings").classList.toggle("active", tab === "listings");
+      document.getElementById("navBtnProfile").classList.toggle("active", tab === "profile");
     }
 
-    function ysOpenModal(badge, symbol) {
-      ysNotify(badge + " kategorisi seçildi", "tap");
+    function ysOpenCat(badge, sym) {
+      ysVibrate(14);
       document.getElementById("modalBadge").textContent = badge;
-      document.getElementById("modalSymbol").textContent = symbol;
+      document.getElementById("modalSymbol").textContent = sym;
       document.getElementById("comingSoonModal").classList.remove("hidden");
     }
 
     function ysCloseModal() {
+      ysVibrate(8);
       document.getElementById("comingSoonModal").classList.add("hidden");
     }
 
-    function ysOpenTiktokWithSummary(summaryText) {
-      if (summaryText && navigator && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard.writeText(summaryText).catch(() => {});
-      }
-      const win = window.open(TIKTOK_URL, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = TIKTOK_URL;
-      }
-    }
-
-    function ysRenderOrders() {
-      const list = document.getElementById("orderHistoryList");
-      if (!list) return;
-      if (!orders.length) {
-        list.innerHTML = "";
-        return;
-      }
-      list.innerHTML = "";
-      orders.slice(0, 5).forEach((ord) => {
-        const div = document.createElement("div");
-        div.className = "order-item";
-        div.textContent = `${ord.category} • ID: ${ord.gameId} • ${ord.detail}`;
-        list.appendChild(div);
-      });
-    }
-
-    function ysHandleOrderSubmit(e) {
-      if (e) e.preventDefault();
-      const errBox = document.getElementById("orderError");
-      const category = document.getElementById("orderCategory").value;
-      const gameId = document.getElementById("orderGameIdInput").value.trim() || (currentUser && currentUser.gameId) || "";
-      const detail = document.getElementById("orderDetailInput").value.trim();
-
-      if (!gameId || !detail) {
-        errBox.textContent = "Lütfen Car Parking oyun içi ID ve sipariş detayını girin.";
-        errBox.classList.remove("hidden");
-        ysNotify("ID veya detay eksik", "tap");
-        return;
-      }
-
-      errBox.classList.add("hidden");
-
-      const newOrder = {
-        id: Date.now(),
-        category,
-        gameId,
-        detail,
-        user: currentUser ? currentUser.name : "Misafir"
-      };
-      orders.unshift(newOrder);
-      safeSet(ORDERS_KEY, JSON.stringify(orders));
-
-      if (currentUser && !currentUser.gameId) {
-        currentUser.gameId = gameId;
-        safeSet(SESSION_KEY, JSON.stringify(currentUser));
-        ysSyncGameIdUI();
-      }
-
-      const summaryText = `YakupStore Sipariş Talebi -> Kategori: ${category} | Oyun İçi ID: ${gameId} | Detay: ${detail}`;
-      chatMessages.push({
-        sender: "me",
-        author: currentUser ? currentUser.name : "Sen",
-        text: summaryText,
-        time: "Şimdi"
-      });
-      chatMessages.push({
-        sender: "them",
-        author: "YakupStore (@yakupsefa31tt)",
-        text: `Sipariş talebin alındı (${category} - ID: ${gameId}). TikTok @yakupsefa31tt profiline yönlendiriliyorsun; detay mesajını oradan da iletebilirsin.`,
-        time: "Şimdi"
-      });
-      safeSet(CHAT_KEY, JSON.stringify(chatMessages));
-
-      ysRenderOrders();
-      ysRenderChat();
-      document.getElementById("orderDetailInput").value = "";
-      ysNotify("Sipariş talebi oluşturuldu • TikTok açılıyor", "order");
-      ysOpenTiktokWithSummary(summaryText);
-    }
-
-    function ysRenderChat() {
-      const stream = document.getElementById("chatStream");
-      if (!stream) return;
-      stream.innerHTML = "";
-      chatMessages.forEach((m) => {
-        const bubble = document.createElement("div");
-        bubble.className = "msg-bubble " + (m.sender === "me" ? "msg-me" : "msg-them");
-        bubble.innerHTML = `<div>${m.text}</div><div class="msg-meta">${m.author} • ${m.time}</div>`;
-        stream.appendChild(bubble);
-      });
-      stream.scrollTop = stream.scrollHeight;
-    }
-
-    function ysHandleChatSubmit(e) {
-      if (e) e.preventDefault();
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-
-      chatMessages.push({
-        sender: "me",
-        author: currentUser ? currentUser.name : "Sen",
-        text,
-        time: "Şimdi"
-      });
-      input.value = "";
-      ysRenderChat();
-      ysNotify("Mesaj gönderildi", "chat");
-
-      const lower = text.toLowerCase();
-      let reply = "Mesajın kaydedildi! Net fiyat ve teslim bilgisi için @yakupsefa31tt TikTok hesabından da yazabilirsin.";
-      if (lower.includes("id")) {
-        const activeId = (currentUser && currentUser.gameId) || "henüz girilmemiş";
-        reply = `Kayıtlı Car Parking ID bilgin: ${activeId}. İstersen Profil sekmesinden güncelleyebilirsin.`;
-      } else if (lower.includes("coin") || lower.includes("para") || lower.includes("araba") || lower.includes("hesap")) {
-        reply = "Car Parking kategorileri için Mağaza sekmesindeki Sipariş Talebi formunu doldurup doğrudan @yakupsefa31tt TikTok hesabına geçebilirsin.";
-      }
-
-      setTimeout(() => {
-        chatMessages.push({
-          sender: "them",
-          author: "YakupStore (@yakupsefa31tt)",
-          text: reply,
-          time: "Az önce"
-        });
-        safeSet(CHAT_KEY, JSON.stringify(chatMessages));
-        ysRenderChat();
-        ysNotify("Yeni mesaj yanıtı", "chat");
-      }, 450);
-    }
-
-    function ysUpdateAvatarElements(user) {
-      const initial = ((user && user.name) || "Y").trim().charAt(0).toUpperCase() || "Y";
-      const mini = document.getElementById("headerAvatar");
-      const large = document.getElementById("profileAvatarPreview");
-
-      if (user && user.avatar) {
-        mini.innerHTML = `<img src="${user.avatar}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;" />`;
-        large.innerHTML = `<img src="${user.avatar}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;" />`;
-      } else {
-        mini.textContent = initial;
-        large.textContent = initial;
-      }
-    }
-
-    function ysHandleAvatarUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !currentUser) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        currentUser.avatar = reader.result;
-        ysUpdateAvatarElements(currentUser);
-        ysNotify("Profil fotoğrafı yüklendi", "tap");
+    function ysHandlePhoto(e) {
+      var file = e.target.files && e.target.files[0];
+      var u = ysCurrentUser();
+      if (!file || !u) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        u.photoDataUrl = String(reader.result || "");
+        ysSave();
+        ysRender();
+        ysVibrate(15);
+        ysShowToast("Profil fotoğrafı güncellendi");
       };
       reader.readAsDataURL(file);
+      e.target.value = "";
     }
 
-    function ysRemoveAvatar() {
-      if (!currentUser) return;
-      currentUser.avatar = "";
-      document.getElementById("avatarFileInput").value = "";
-      ysUpdateAvatarElements(currentUser);
-      ysNotify("Fotoğraf kaldırıldı", "tap");
+    function ysRemovePhoto() {
+      var u = ysCurrentUser();
+      if (!u) return;
+      u.photoDataUrl = "";
+      ysSave();
+      ysRender();
+      ysVibrate(12);
+      ysShowToast("Profil fotoğrafı kaldırıldı");
     }
 
-    function ysSyncGameIdUI() {
-      const idVal = (currentUser && currentUser.gameId) || "";
-      document.getElementById("storeGameIdLabel").textContent = idVal || "Belirlenmedi";
-      document.getElementById("profileGameIdInput").value = idVal;
-      const orderIdInp = document.getElementById("orderGameIdInput");
-      if (orderIdInp && !orderIdInp.value && idVal) {
-        orderIdInp.value = idVal;
-      }
-    }
+    function ysSaveProfile(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var u = ysCurrentUser();
+      if (!u) return;
+      var name = document.getElementById("profileNameInput").value.trim();
+      var rawU = document.getElementById("profileUsernameInput").value;
+      var err = document.getElementById("profileError");
 
-    function ysSaveProfile() {
-      if (!currentUser) return;
-      const errBox = document.getElementById("profileError");
-      const newName = document.getElementById("profileNameInput").value.trim();
-      const newUsername = document.getElementById("profileUsernameInput").value.trim();
-      const newGameId = document.getElementById("profileGameIdInput").value.trim();
+      if (ysForbidden(name) || ysForbidden(rawU)) { ysLock(); return; }
 
-      if (ysIsProtectedBrandName(newName) || ysIsProtectedBrandName(newUsername)) {
-        ysTriggerLock();
+      var uname = ysCleanUname(rawU);
+      if (!name || !uname) {
+        ysVibrate(30);
+        err.textContent = "Ad ve kullanıcı adı boş bırakılamaz.";
+        err.classList.remove("hidden");
         return;
       }
 
-      if (!newName || !newUsername) {
-        errBox.textContent = "Ad ve kullanıcı adı boş olamaz.";
-        errBox.classList.remove("hidden");
+      for (var i = 0; i < ysState.users.length; i++) {
+        if (ysState.users[i].id !== u.id && ysState.users[i].username.toLowerCase() === uname.toLowerCase()) {
+          ysVibrate(30);
+          err.textContent = "Bu kullanıcı adı başka bir hesapta kullanılıyor.";
+          err.classList.remove("hidden");
+          return;
+        }
+      }
+
+      err.classList.add("hidden");
+      u.name = name;
+      u.username = uname;
+      ysSave();
+      document.getElementById("profileSavedBadge").textContent = "Kaydedildi ✓";
+      ysRender();
+      ysVibrate(18);
+      ysShowToast("Profil bilgileri kaydedildi ✓");
+    }
+
+    function ysChangePassword(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var u = ysCurrentUser();
+      if (!u || u.id === "guest_user") return;
+
+      var oldPass = document.getElementById("oldPassInput").value;
+      var newPass = document.getElementById("newPassInput").value;
+      var err = document.getElementById("passError");
+
+      if (u.password !== oldPass) {
+        ysVibrate(30);
+        err.textContent = "Mevcut şifreniz yanlış.";
+        err.classList.remove("hidden");
         return;
       }
 
-      errBox.classList.add("hidden");
-      const oldUsername = currentUser.username;
-      currentUser.name = newName;
-      currentUser.username = newUsername;
-      currentUser.gameId = newGameId;
-
-      if (!currentUser.isGuest) {
-        accounts = accounts.map((acc) =>
-          acc.username === oldUsername
-            ? { ...acc, name: newName, username: newUsername, gameId: newGameId, avatar: currentUser.avatar }
-            : acc
-        );
-        safeSet(ACCOUNTS_KEY, JSON.stringify(accounts));
-        ysRenderSavedAccounts();
-      }
-
-      ysNotify("Profil ve oyun içi ID kaydedildi", "order");
-      ysSaveSession(currentUser);
-    }
-
-    function ysRenderApp() {
-      if (!currentUser) {
-        document.getElementById("authScreen").classList.remove("hidden");
-        document.getElementById("appScreen").classList.add("hidden");
+      if (!newPass || newPass.length < 4) {
+        ysVibrate(30);
+        err.textContent = "Yeni şifre en az 4 karakter olmalıdır.";
+        err.classList.remove("hidden");
         return;
       }
 
-      document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("appScreen").classList.remove("hidden");
-
-      document.getElementById("headerName").textContent = currentUser.name;
-      document.getElementById("welcomeUser").textContent = currentUser.name;
-      document.getElementById("profileNameInput").value = currentUser.name;
-      document.getElementById("profileUsernameInput").value = currentUser.username;
-      document.getElementById("profileRoleBadge").textContent = currentUser.isGuest ? "Misafir" : "Üye";
-      ysSyncGameIdUI();
-      ysUpdateAvatarElements(currentUser);
-      ysRenderOrders();
-      ysRenderChat();
-      ysGoTab("store");
+      err.classList.add("hidden");
+      u.password = newPass;
+      ysSave();
+      document.getElementById("oldPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      ysVibrate(20);
+      ysShowToast("Şifreniz başarıyla güncellendi ✓");
     }
 
-    function ysSetup3DTilt() {
-      const card = document.getElementById("authCard");
-      const screen = document.getElementById("authScreen");
-      if (!card || !screen) return;
-
-      screen.addEventListener("pointermove", (e) => {
-        if (window.innerWidth < 600) return;
-        const rect = screen.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-      });
-
-      screen.addEventListener("pointerleave", () => {
-        card.style.transform = "rotateY(0deg) rotateX(0deg)";
-      });
+    function ysTogglePerfMode() {
+      ysState.perfMode = !ysState.perfMode;
+      ysSave();
+      ysApplySettings();
+      ysVibrate(12);
+      ysShowToast(ysState.perfMode ? "Performans modu açıldı" : "Tam alev animasyonu açıldı");
     }
 
-    function ysBindEvents() {
-      document.getElementById("resetLockBtn").addEventListener("click", ysResetLock);
-      document.getElementById("closeModalBtn").addEventListener("click", ysCloseModal);
-      document.getElementById("tabLoginBtn").addEventListener("click", () => ysSwitchAuth("login"));
-      document.getElementById("tabRegisterBtn").addEventListener("click", () => ysSwitchAuth("register"));
-      document.getElementById("toggleLoginPassBtn").addEventListener("click", function () {
-        ysTogglePass("loginPassword", this);
-      });
-      document.getElementById("toggleRegPassBtn").addEventListener("click", function () {
-        ysTogglePass("regPassword", this);
-      });
-      document.getElementById("loginForm").addEventListener("submit", ysHandleLogin);
-      document.getElementById("registerForm").addEventListener("submit", ysHandleRegister);
-      document.getElementById("guestLoginBtn").addEventListener("click", ysGuestLogin);
-      document.getElementById("dayCycleBtn").addEventListener("click", ysToggleTimeMode);
-      document.getElementById("headerProfileBtn").addEventListener("click", () => {
-        ysNotify("Profil açıldı", "tap");
-        ysGoTab("profile");
-      });
-      document.getElementById("editGameIdJumpBtn").addEventListener("click", () => {
-        ysNotify("Oyun içi ID düzenleme", "tap");
-        ysGoTab("profile");
-      });
-      document.getElementById("storeInfoBtn").addEventListener("click", () => ysOpenModal("Car Parking", "🚗"));
+    function ysToggleHaptic() {
+      ysState.haptic = !ysState.haptic;
+      ysSave();
+      ysApplySettings();
+      if (ysState.haptic) ysVibrate(16);
+      ysShowToast(ysState.haptic ? "Dokunsal titreşim açık" : "Dokunsal titreşim kapalı");
+    }
 
-      document.querySelectorAll(".cat-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          const badge = card.dataset.badge || "Car Parking";
-          const symbol = card.dataset.symbol || "🚗";
-          const orderSelect = document.getElementById("orderCategory");
-          if (orderSelect && ["Coin", "Para", "Araba", "Hesap"].includes(badge)) {
-            orderSelect.value = badge;
-          }
-          ysOpenModal(badge, symbol);
+    function ysApplySettings() {
+      document.body.classList.toggle("perf-mode", Boolean(ysState.perfMode));
+      var perfBtn = document.getElementById("perfToggleBtn");
+      var hapBtn = document.getElementById("hapticToggleBtn");
+      if (perfBtn) perfBtn.classList.toggle("on", Boolean(ysState.perfMode));
+      if (hapBtn) hapBtn.classList.toggle("on", Boolean(ysState.haptic));
+    }
+
+    function ysRenderSaved() {
+      var box = document.getElementById("savedAccountsBox");
+      var list = document.getElementById("savedAccountsList");
+      var accs = ysState.users.filter(function (x) { return x.id !== "guest_user"; });
+      list.innerHTML = "";
+      if (!accs.length) { box.classList.add("hidden"); return; }
+      box.classList.remove("hidden");
+      for (var i = 0; i < accs.length; i++) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "saved-chip";
+        b.textContent = "@" + accs[i].username;
+        (function (uname) {
+          b.onclick = function () {
+            ysVibrate(10);
+            ysSwitchAuth("login");
+            document.getElementById("loginUsername").value = uname;
+            document.getElementById("loginPassword").focus();
+          };
+        })(accs[i].username);
+        list.appendChild(b);
+      }
+    }
+
+    function ysRender() {
+      ysApplySettings();
+
+      if (ysState.banned) {
+        document.getElementById("securityLockScreen").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("securityLockScreen").classList.add("hidden");
+      ysRenderSaved();
+
+      var u = ysCurrentUser();
+      var authEl = document.getElementById("authScreen");
+      var appEl = document.getElementById("appScreen");
+
+      if (!u) {
+        authEl.classList.remove("hidden");
+        appEl.classList.add("hidden");
+        return;
+      }
+
+      authEl.classList.add("hidden");
+      appEl.classList.remove("hidden");
+
+      var init = (u.name || u.username || "U").trim().charAt(0).toUpperCase() || "U";
+      document.getElementById("headerUsername").textContent = "@" + u.username;
+      document.getElementById("homeGreetingName").textContent = u.name || u.username;
+      document.getElementById("profileNameInput").value = u.name || "";
+      document.getElementById("profileUsernameInput").value = u.username || "";
+
+      var isGuest = u.id === "guest_user";
+      document.getElementById("passwordForm").classList.toggle("hidden", isGuest);
+      document.getElementById("guestPassNote").classList.toggle("hidden", !isGuest);
+      document.getElementById("passError").classList.add("hidden");
+
+      var hImg = document.getElementById("headerAvatarImg");
+      var hFb = document.getElementById("headerAvatarFallback");
+      var pImg = document.getElementById("profilePreviewImg");
+      var pFb = document.getElementById("profilePreviewFallback");
+      var rem = document.getElementById("removePhotoBtn");
+
+      if (u.photoDataUrl) {
+        hImg.src = u.photoDataUrl; hImg.classList.remove("hidden"); hFb.classList.add("hidden");
+        pImg.src = u.photoDataUrl; pImg.classList.remove("hidden"); pFb.classList.add("hidden");
+        rem.classList.remove("hidden");
+      } else {
+        hImg.classList.add("hidden"); hFb.classList.remove("hidden"); hFb.textContent = init;
+        pImg.classList.add("hidden"); pFb.classList.remove("hidden"); pFb.textContent = init;
+        rem.classList.add("hidden");
+      }
+
+      ysSwitchTab(ysState.activeTab || "home");
+    }
+
+    (function () {
+      try {
+        var stage = document.getElementById("flameStage");
+        for (var i = 0; i < 24; i++) {
+          var f = document.createElement("div");
+          var wht = i % 3 === 0;
+          f.className = "flame-tongue " + (wht ? "flame-white" : "flame-green");
+          f.style.left = Math.round((i / 23) * 94) + "%";
+          f.style.width = (wht ? 22 + (i % 18) : 30 + (i % 28)) + "px";
+          f.style.height = (wht ? 70 + (i % 45) : 95 + (i % 65)) + "px";
+          f.style.setProperty("--dur", (3.2 + (i % 5) * 0.5) + "s");
+          f.style.setProperty("--delay", (-((i % 7) * 0.55)) + "s");
+          f.style.setProperty("--sway", ((i % 2 === 0 ? 1 : -1) * (8 + (i % 12))) + "px");
+          f.style.setProperty("--op", "0.85");
+          stage.appendChild(f);
+        }
+      } catch (e) {}
+
+      try {
+        var card = document.getElementById("authCard");
+        var wrap = document.getElementById("authScreen");
+        wrap.addEventListener("pointermove", function (e) {
+          if (e.target.closest("button, input, form, label")) return;
+          var r = wrap.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = "rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 7).toFixed(2) + "deg)";
         });
-      });
+        wrap.addEventListener("pointerleave", function () {
+          card.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+      } catch (e) {}
 
-      document.getElementById("orderForm").addEventListener("submit", ysHandleOrderSubmit);
-      document.getElementById("chatForm").addEventListener("submit", ysHandleChatSubmit);
-      document.getElementById("openTiktokDirectBtn").addEventListener("click", () => {
-        ysNotify("@yakupsefa31tt TikTok açılıyor", "tap");
-        ysOpenTiktokWithSummary("");
-      });
-
-      document.getElementById("uploadAvatarBtn").addEventListener("click", () => {
-        document.getElementById("avatarFileInput").click();
-      });
-      document.getElementById("avatarFileInput").addEventListener("change", ysHandleAvatarUpload);
-      document.getElementById("removeAvatarBtn").addEventListener("click", ysRemoveAvatar);
-      document.getElementById("saveProfileBtn").addEventListener("click", ysSaveProfile);
-      document.getElementById("logoutBtn").addEventListener("click", ysLogout);
-
-      document.getElementById("navStoreBtn").addEventListener("click", () => {
-        ysNotify("Mağaza", "tap");
-        ysGoTab("store");
-      });
-      document.getElementById("navChatBtn").addEventListener("click", () => {
-        ysNotify("Sohbet", "tap");
-        ysGoTab("chat");
-      });
-      document.getElementById("navProfileBtn").addEventListener("click", () => {
-        ysNotify("Profil", "tap");
-        ysGoTab("profile");
-      });
-    }
-
-    ysCreateFlames();
-    ysApplyTimeMode();
-    ysSetup3DTilt();
-    ysBindEvents();
-    ysRenderSavedAccounts();
-
-    if (safeGet(LOCK_KEY) === "1") {
-      document.getElementById("securityLockScreen").classList.remove("hidden");
-    } else if (currentUser) {
-      ysRenderApp();
-    }
+      ysRender();
+    })();
   </script>
 </body>
 </html>
