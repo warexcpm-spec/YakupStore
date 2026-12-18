@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YakupStore — Dijital Oyun Pazaryeri</title>
+  <style>
+    :root {
+      --bg: #07070c;
+      --bg-elev: #0f1123;
+      --card: #13162b;
+      --text: #f3f4ff;
+      --muted: #9aa0c3;
+      --border: rgba(168, 85, 247, 0.24);
+      --accent: #7c3aed;
+      --accent-2: #a855f7;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f5fb;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --text: #111322;
+      --muted: #58607a;
+      --border: rgba(124, 58, 237, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* 2 Saniyelik Tam Opak Hoşgeldin Açılış Ekranı */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #07070c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.55);
+    }
+    .splash-title { font-size: 28px; font-weight: 800; letter-spacing: 0.4px; color: #fff; }
+    .splash-welcome { font-size: 16px; font-weight: 600; color: #d8b4fe; }
+    .splash-bar {
+      width: min(240px, 75vw);
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .splash-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8, var(--accent-2));
+      animation: fill2s 2s linear forwards;
+    }
+    @keyframes fill2s { to { width: 100%; } }
+
+    /* Tam Opak Giriş / Kayıt Kapısı */
+    #auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      isolation: isolate;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    #auth-gate.active { display: flex; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(124, 58, 237, 0.12);
+      padding: 5px;
+      border-radius: 14px;
+      margin: 16px 0;
+    }
+    .tab-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .field textarea { min-height: 96px; resize: vertical; }
+
+    .btn {
+      min-height: 44px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 0;
+      color: #fff;
+      width: 100%;
+    }
+
+    .alert-err {
+      display: none;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .alert-err.show { display: block; }
+
+    /* Ana Uygulama Kabuğu */
+    #app-shell { display: none; min-height: 100dvh; }
+    #app-shell.active { display: block; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .avatar-mini {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-2);
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    main { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    @media (min-width: 720px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .cat-card, .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .cat-card { text-align: left; cursor: pointer; transition: transform 0.15s ease; }
+    .cat-card:hover { transform: translateY(-2px); }
+    .cat-card.active { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+
+    .section { display: none; margin-top: 16px; }
+    .section.active { display: block; }
+
+    /* Üç Çizgi Çekmece Menü */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 210;
+      background: var(--bg-elev);
+      border-left: 1px solid var(--border);
+      padding: 20px 16px;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 99999;
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .ticket-item { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <!-- 2 Saniyelik Hoşgeldin Ekranı -->
+  <div id="splash-screen" aria-hidden="true">
+    <div class="splash-logo">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      </svg>
+    </div>
+    <div class="splash-title">YakupStore</div>
+    <div class="splash-welcome">Hoşgeldin</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+
+  <!-- Giriş / Kayıt Kapısı -->
+  <section id="auth-gate" aria-label="Giriş ve Kayıt">
+    <div class="auth-card">
+      <div class="brand"><span>YakupStore</span></div>
+      <p class="muted" style="margin-top:6px;">Devam etmek için @gmail.com hesabınla giriş yap veya kayıt ol.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Giriş Yap</button>
+        <button type="button" class="tab-btn" id="tab-register" onclick="switchAuthTab('register')">Kayıt Ol</button>
+      </div>
+
+      <div id="auth-error" class="alert-err"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="login-email">E-posta (@gmail.com)</label>
+          <input id="login-email" type="email" required placeholder="ornek@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="login-pass">Şifre</label>
+          <input id="login-pass" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary">Giriş Yap</button>
+      </form>
+
+      <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="field">
+          <label for="reg-name">Kullanıcı Adı</label>
+          <input id="reg-name" type="text" required minlength="2" placeholder="OyuncuAdı" />
+        </div>
+        <div class="field">
+          <label for="reg-email">E-posta (sadece @gmail.com)</label>
+          <input id="reg-email" type="email" required placeholder="adiniz@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="reg-pass">Şifre</label>
+          <input id="reg-pass" type="password" required minlength="6" placeholder="En az 6 karakter" />
+        </div>
+        <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+      </form>
+
+      <div class="row" style="margin-top:14px; justify-content:space-between;">
+        <button type="button" class="btn" onclick="openPrivacy()">Gizlilik Politikası</button>
+        <button type="button" class="btn" onclick="toggleTheme()">Tema Değiştir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ana Uygulama -->
+  <div id="app-shell">
+    <header>
+      <div class="brand" style="cursor:pointer;" onclick="showSection('home')">
+        <span id="header-avatar" class="avatar-mini">YS</span>
+        <span>YakupStore</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" onclick="showSection('profile')">Profil</button>
+        <button type="button" class="btn" aria-label="Menü" onclick="toggleDrawer(true)">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+        <div>
+          <h1 id="welcome-user" style="font-size:22px;">Hoşgeldin</h1>
+          <p class="muted">Bakiye: <strong id="balance-view">0 ₺</strong> • Destek: <strong>@yakupsefay</strong></p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="showSection('home')">Kategoriler</button>
+          <button type="button" class="btn" onclick="showSection('support')">Talep Gönder</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <button type="button" class="cat-card active" data-cat="COIN" onclick="selectCategory('COIN')">
+          <div style="font-weight:800; font-size:17px;">COIN</div>
+          <div class="muted" style="margin-top:4px;">Oyun içi coin</div>
+        </button>
+        <button type="button" class="cat-card" data-cat="PARA" onclick="selectCategory('PARA')">
+          <div style="font-weight:800; font-size:17px;">PARA</div>
+          <div class="muted" style="margin-top:4px;">Nakit paketleri</div>
+        </button>
+        <button type="button" class="cat-card" data-cat="ARABA" onclick="selectCategory('ARABA')">
+          <div style="font-weight:800; font-size:17px;">ARABA</div>
+          <div class="muted" style="margin-top:4px;">Özel araçlar</div>
+        </button>
+        <button type="button" class="cat-card" data-cat="HESAP" onclick="selectCategory('HESAP')">
+          <div style="font-weight:800; font-size:17px;">HESAP</div>
+          <div class="muted" style="margin-top:4px;">Hazır hesaplar</div>
+        </button>
+      </div>
+
+      <!-- Ana Kategori Ekranı -->
+      <section id="sec-home" class="section active">
+        <div class="panel">
+          <h2 id="cat-title" style="font-size:20px;">COIN</h2>
+          <p class="muted" style="margin-top:8px;">Henüz ürün bulunmuyor. Yeni stok eklendiğinde haber alabilirsin.</p>
+          <div class="row" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" style="width:auto;" onclick="notifyStock()">Stok Geldiğinde Bildir</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destek Talebi Ekranı (TikTok @yakupsefay) -->
+      <section id="sec-support" class="section">
+        <div class="panel">
+          <h2 style="font-size:20px; margin-bottom:12px;">Talep Gönder</h2>
+          <form id="ticket-form" onsubmit="submitTicket(event)">
+            <div class="field">
+              <label for="ticket-subject">Konu</label>
+              <input id="ticket-subject" type="text" required placeholder="Örn: HESAP stok sorusu" />
+            </div>
+            <div class="field">
+              <label for="ticket-message">Mesaj</label>
+              <textarea id="ticket-message" required placeholder="Talebinizi yazın..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Talep Oluştur ve Kopyala</button>
+          </form>
+
+          <div id="ticket-actions" class="row" style="margin-top:12px; display:none;">
+            <button type="button" class="btn" onclick="copyLastTicket()">Talebi Kopyala</button>
+            <button type="button" class="btn" onclick="copyText('@yakupsefay', 'TikTok @yakupsefay kopyalandı!')">@yakupsefay Kopyala</button>
+          </div>
+          <p class="muted" style="margin-top:10px;">
+            Talebin kaydedilir ve panoya kopyalanır. TikTok'ta <strong>@yakupsefay</strong> hesabına yapıştırarak gönderebilirsin.
+          </p>
+        </div>
+      </section>
+
+      <!-- Profil ve Destek Taleplerim -->
+      <section id="sec-profile" class="section">
+        <div class="panel">
+          <h2 style="font-size:20px; margin-bottom:14px;">Profil</h2>
+          <div class="row" style="margin-bottom:14px;">
+            <img id="profile-photo" class="avatar-mini" style="width:72px; height:72px; display:none;" alt="Profil Fotoğrafı" />
+            <div id="profile-initials" class="avatar-mini" style="width:72px; height:72px; font-size:24px;">YS</div>
+            <div class="row">
+              <label class="btn" for="photo-input">Galeriden Fotoğraf Seç</label>
+              <input id="photo-input" type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+              <button type="button" class="btn" onclick="removePhoto()">Fotoğrafı Kaldır</button>
+            </div>
+          </div>
+          <div id="profile-meta" class="muted"></div>
+          <h3 style="margin-top:20px; font-size:17px;">Destek Taleplerim</h3>
+          <div id="ticket-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Üç Çizgi Çekmece Menü -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" class="drawer" aria-label="Menü">
+    <div class="row" style="justify-content:space-between;">
+      <strong>Menü</strong>
+      <button type="button" class="btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button type="button" class="btn" onclick="showSection('home'); toggleDrawer(false)">Ana Sayfa</button>
+    <button type="button" class="btn" onclick="showSection('profile'); toggleDrawer(false)">Profil</button>
+    <button type="button" class="btn" onclick="showSection('support'); toggleDrawer(false)">Talep Gönder</button>
+    <button type="button" class="btn" onclick="toggleTheme()">Açık / Koyu Tema</button>
+    <button type="button" class="btn" onclick="openPrivacy(); toggleDrawer(false)">Gizlilik Politikası</button>
+    <button type="button" class="btn" style="color:#fca5a5;" onclick="logout()">Çıkış Yap</button>
+  </aside>
+
+  <!-- Gizlilik Politikası Modalı -->
+  <div id="privacy-modal" class="modal-backdrop" onclick="if(event.target===this) closePrivacy()">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+        <h3>Gizlilik Politikası</h3>
+        <button type="button" class="btn" onclick="closePrivacy()">✕</button>
+      </div>
+      <p class="muted" style="line-height:1.6;">
+        YakupStore, hesap bilgileriniz (kullanıcı adı, @gmail.com adresi), galeriden seçtiğiniz profil fotoğrafı ve destek taleplerinizi tarayıcınızdaki yerel hafızada (localStorage) tutar. Harici bir sunucuya otomatik veri aktarımı yapılmaz; destek taleplerini paylaşmak istediğinizde TikTok üzerinden <strong>@yakupsefay</strong> hesabına kendiniz iletirsiniz.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const mem = {};
+    const store = {
+      get(k) {
+        try { return localStorage.getItem(k); } catch { return mem[k] ?? null; }
+      },
+      set(k, v) {
+        try { localStorage.setItem(k, v); } catch { mem[k] = v; }
+      },
+      remove(k) {
+        try { localStorage.removeItem(k); } catch { delete mem[k]; }
+      }
+    };
+
+    const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+    let currentCategory = 'COIN';
+    let lastTicketText = '';
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getUsers() {
+      try { return JSON.parse(store.get('ys_users') || '[]'); } catch { return []; }
+    }
+    function saveUsers(list) { store.set('ys_users', JSON.stringify(list)); }
+
+    function getSession() {
+      try { return JSON.parse(store.get('ys_session') || 'null'); } catch { return null; }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      store.set('ys_theme', theme);
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      toast(next === 'dark' ? 'Koyu tema açıldı' : 'Açık tema açıldı');
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('auth-error').classList.remove('show');
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error');
+      box.textContent = msg;
+      box.classList.add('show');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pass = document.getElementById('reg-pass').value;
+      if (!GMAIL_REGEX.test(email)) {
+        showAuthError('Lütfen geçerli bir @gmail.com adresi girin.');
+        return;
+      }
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        showAuthError('Bu @gmail.com adresi zaten kayıtlı.');
+        return;
+      }
+      const user = { name, email, pass, photo: '' };
+      users.push(user);
+      saveUsers(users);
+      store.set('ys_session', JSON.stringify(user));
+      syncUI();
+      toast('Kayıt başarılı');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      if (!GMAIL_REGEX.test(email)) {
+        showAuthError('Lütfen geçerli bir @gmail.com adresi girin.');
+        return;
+      }
+      const users = getUsers();
+      const found = users.find(u => u.email === email && u.pass === pass);
+      if (!found) {
+        showAuthError('Böyle bir hesap bulunamadı.');
+        return;
+      }
+      store.set('ys_session', JSON.stringify(found));
+      syncUI();
+      toast('Giriş yapıldı');
+    }
+
+    function logout() {
+      store.remove('ys_session');
+      toggleDrawer(false);
+      syncUI();
+    }
+
+    function syncUI() {
+      const session = getSession();
+      const gate = document.getElementById('auth-gate');
+      const shell = document.getElementById('app-shell');
+
+      if (!session) {
+        gate.classList.add('active');
+        shell.classList.remove('active');
+        return;
+      }
+
+      gate.classList.remove('active');
+      shell.classList.add('active');
+
+      const users = getUsers();
+      const fresh = users.find(u => u.email === session.email) || session;
+      const initials = (fresh.name || 'YS').slice(0, 2).toUpperCase();
+
+      document.getElementById('welcome-user').textContent = `Hoşgeldin, ${fresh.name}`;
+      document.getElementById('profile-meta').textContent = `${fresh.name} • ${fresh.email}`;
+
+      const hAv = document.getElementById('header-avatar');
+      const pImg = document.getElementById('profile-photo');
+      const pInit = document.getElementById('profile-initials');
+
+      if (fresh.photo) {
+        hAv.innerHTML = `<img src="${fresh.photo}" class="avatar-mini" style="border:0;" alt="Avatar" />`;
+        pImg.src = fresh.photo;
+        pImg.style.display = 'block';
+        pInit.style.display = 'none';
+      } else {
+        hAv.textContent = initials;
+        pImg.style.display = 'none';
+        pInit.style.display = 'grid';
+        pInit.textContent = initials;
+      }
+      renderTickets(fresh.email);
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      const session = getSession();
+      if (!file || !session) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 256, 256);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          const users = getUsers();
+          const idx = users.findIndex(u => u.email === session.email);
+          if (idx > -1) {
+            users[idx].photo = dataUrl;
+            saveUsers(users);
+          }
+          session.photo = dataUrl;
+          store.set('ys_session', JSON.stringify(session));
+          syncUI();
+          toast('Profil fotoğrafı güncellendi');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      const session = getSession();
+      if (!session) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.email === session.email);
+      if (idx > -1) {
+        users[idx].photo = '';
+        saveUsers(users);
+      }
+      session.photo = '';
+      store.set('ys_session', JSON.stringify(session));
+      syncUI();
+      toast('Fotoğraf kaldırıldı');
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      document.getElementById('cat-title').textContent = cat;
+      showSection('home');
+    }
+
+    function notifyStock() {
+      toast(`${currentCategory} kategorisi için stok bildirimi kaydedildi`);
+    }
+
+    function showSection(name) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`sec-${name}`);
+      if (target) target.classList.add('active');
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function openPrivacy() { document.getElementById('privacy-modal').classList.add('open'); }
+    function closePrivacy() { document.getElementById('privacy-modal').classList.remove('open'); }
+
+    function copyText(text, msg = 'Kopyalandı') {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(msg); } catch { toast('Kopyalanamadı'); }
+      ta.remove();
+    }
+
+    function submitTicket(e) {
+      e.preventDefault();
+      const session = getSession();
+      if (!session) return;
+      const subject = document.getElementById('ticket-subject').value.trim();
+      const message = document.getElementById('ticket-message').value.trim();
+
+      const all = JSON.parse(store.get('ys_tickets') || '[]');
+      const ticket = {
+        id: Date.now(),
+        email: session.email,
+        name: session.name,
+        subject,
+        message,
+        date: new Date().toLocaleString('tr-TR')
+      };
+      all.unshift(ticket);
+      store.set('ys_tickets', JSON.stringify(all));
+
+      lastTicketText = `YakupStore Destek Talebi\nKullanıcı: ${session.name} (${session.email})\nKonu: ${subject}\nMesaj: ${message}`;
+      copyText(lastTicketText, 'Talep kaydedildi ve panoya kopyalandı');
+      document.getElementById('ticket-actions').style.display = 'flex';
+      document.getElementById('ticket-form').reset();
+      renderTickets(session.email);
+    }
+
+    function copyLastTicket() {
+      if (lastTicketText) copyText(lastTicketText, 'Talep kopyalandı');
+    }
+
+    function renderTickets(email) {
+      const all = JSON.parse(store.get('ys_tickets') || '[]').filter(t => t.email === email);
+      const wrap = document.getElementById('ticket-list');
+      if (!all.length) {
+        wrap.innerHTML = '<p class="muted" style="margin-top:8px;">Henüz destek talebin yok.</p>';
+        return;
+      }
+      wrap.innerHTML = all.map(t => `
+        <div class="ticket-item">
+          <strong>${t.subject}</strong>
+          <div class="muted">${t.date}</div>
+          <p style="margin-top:6px;">${t.message}</p>
+        </div>
+      `).join('');
+    }
+
+    // Başlatma (2 sn Hoşgeldin + 2500ms güvenlik zamanlayıcısı)
+    (function boot() {
+      try {
+        applyTheme(store.get('ys_theme') || 'dark');
+        syncUI();
+      } catch {}
+
+      const splash = document.getElementById('splash-screen');
+      const hideSplash = () => {
+        if (!splash || splash.dataset.done) return;
+        splash.dataset.done = '1';
+        splash.classList.add('hide');
+        setTimeout(() => { splash.style.display = 'none'; }, 380);
+      };
+      setTimeout(hideSplash, 2000);
+      setTimeout(hideSplash, 2500);
+    })();
+  </script>
+</body>
+</html>
